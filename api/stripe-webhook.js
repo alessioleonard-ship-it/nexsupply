@@ -40,29 +40,31 @@ export default async function handler(req,res) {
   const session=event.data?.object;
   if(!session || session.payment_status!=='paid') return res.status(200).json({received:true});
   const email=session.customer_details?.email || session.customer_email;
-  const category=session.metadata?.category || '';
-  let suppliers=[];
-  if (category) {
-    if (!Object.prototype.hasOwnProperty.call(CATALOG, category)) return res.status(400).send('Unknown category');
-    if (category === 'Mystery Box') {
-      try { suppliers=JSON.parse(session.metadata?.supplier_links || '[]'); } catch { return res.status(400).send('Invalid supplier list'); }
-      const allowed = Object.entries(CATALOG)
-        .filter(([categoryName, items]) => categoryName !== 'Mystery Box' && Array.isArray(items))
-        .flatMap(([categoryName, items]) => items.map(item => ({ name: item.name + ' (' + categoryName + ')', url: item.url })));
-      if (!Array.isArray(suppliers) || suppliers.length !== 1 || !allowed.some(item => item.url === suppliers[0]?.url && item.name === suppliers[0]?.name)) return res.status(400).send('Mystery Box supplier mismatch');
-    } else {
-      // The category is resolved from the server-side catalogue. Avoid putting
-      // the full list of supplier URLs in Stripe metadata (each value is limited to 500 chars).
-      suppliers = CATALOG[category];
+  let categories=[];
+  try { categories=JSON.parse(session.metadata?.cart_categories || '[]'); } catch { return res.status(400).send('Invalid cart'); }
+  if (!Array.isArray(categories) || !categories.length || categories.length > 20 || categories.some(item => typeof item !== 'string' || !Object.prototype.hasOwnProperty.call(CATALOG,item))) return res.status(400).send('Invalid cart categories');
+  const discountPercent=Number(session.metadata?.discount_percent || 0);
+  const expectedDiscount=categories.length>=5?15:categories.length===4?10:categories.length===3?5:categories.length===2?2:0;
+  if(discountPercent!==expectedDiscount) return res.status(400).send('Invalid discount');
+  const suppliers=[];
+  for(const category of categories){
+    if(category==='Mystery Box'){
+      let chosen;
+      try{chosen=JSON.parse(session.metadata?.mystery_supplier || 'null');}catch{return res.status(400).send('Invalid Mystery Box supplier');}
+      const allowed=Object.entries(CATALOG).filter(([name,items])=>name!=='Mystery Box'&&Array.isArray(items)).flatMap(([name,items])=>items.map(item=>({name:item.name+' ('+name+')',url:item.url})));
+      if(!chosen||!allowed.some(item=>item.name===chosen.name&&item.url===chosen.url))return res.status(400).send('Mystery Box supplier mismatch');
+      suppliers.push({name:'Mystery Box — '+chosen.name,url:chosen.url});
+    }else{
+      suppliers.push(...CATALOG[category].map(item=>({name:category+' — '+item.name,url:item.url})));
     }
-  } else {
-    const rawUrl=session.metadata?.supplier_url;
-    let supplier;
-    try{supplier=new URL(rawUrl);}catch{return res.status(400).send('Invalid supplier URL');}
-    const host=supplier.hostname.toLowerCase();
-    if(supplier.protocol!=='https:' || !(host==='weidian.com'||host.endsWith('.weidian.com'))) return res.status(400).send('Invalid supplier URL');
-    suppliers=[{name:session.metadata?.supplier_name || 'Fournisseur',url:supplier.href}];
   }
+  const email=session.customer_details?.email || session.customer_email;
+  const subtotalCents=Number(session.metadata?.subtotal_cents || categories.length*499);
+  const amountPaid=Number(session.amount_total || 0);
+  const linksHtml=suppliers.map(item=>'<li style="margin:10px 0"><strong>'+escapeHtml(item.name)+'</strong><br><a href="'+escapeHtml(item.url)+'">Ouvrir le lien fournisseur</a></li>').join('');
+  const itemLabel=categories.map(escapeHtml).join(', ');
+  const discountLine=discountPercent?'<p>Remise appliquée : <strong>'+discountPercent+' %</strong> (−'+((subtotalCents-amountPaid)/100).toFixed(2).replace('.',',')+' €).</p>':'';
+
   if(!email) return res.status(400).send('Missing customer email');
   const safeCategory=escapeHtml(category);
   const linksHtml=suppliers.map((item,index)=>'<li style="margin:10px 0"><strong>'+escapeHtml(item.name)+'</strong><br><a href="'+escapeHtml(item.url)+'">Ouvrir le lien fournisseur</a></li>').join('');
@@ -71,10 +73,10 @@ export default async function handler(req,res) {
   try{
     const sent=await fetch('https://api.resend.com/emails',{
       method:'POST',
-      headers:{Authorization:'Bearer '+resend,'Content-Type':'application/json','Idempotency-Key':'nexsupply-test-'+session.id},
+      headers:{Authorization:'Bearer '+resend,'Content-Type':'application/json','Idempotency-Key':'nexsupply-cart-'+session.id},
       body:JSON.stringify({
-        from,to:[email],subject:'Vos liens NexSupply — simulation terminée',
-        html:'<div style="font-family:Arial,sans-serif;line-height:1.6;color:#171323"><h2>Simulation Stripe confirmée</h2><p>La simulation du paiement de <strong>4,99 €</strong> est terminée.</p><p><strong>Aucun argent réel n’a été prélevé.</strong></p><p>Voici les liens pour '+itemLabel+' :</p><ol>'+linksHtml+'</ol><p style="font-size:12px;color:#666">Message automatique NexSupply. Cette simulation ne constitue pas un achat réel.</p></div>'
+        from,to:[email],subject:'Votre commande NexSupply — récapitulatif',
+        html:'<div style="font-family:Arial,sans-serif;line-height:1.6;color:#171323"><h2>Récapitulatif de votre commande NexSupply</h2><p>Articles sélectionnés : <strong>'+itemLabel+'</strong>.</p><p>Sous-total : <strong>'+(subtotalCents/100).toFixed(2).replace('.',',')+' €</strong>.</p>'+discountLine+'<p>Total de la commande : <strong>'+(amountPaid/100).toFixed(2).replace('.',',')+' €</strong>.</p><p><strong>Environnement de test : aucun argent réel n’a été prélevé.</strong></p><p>Liens fournisseurs inclus :</p><ol>'+linksHtml+'</ol><p style="font-size:12px;color:#666">Cette confirmation correspond à une simulation et ne constitue pas un achat réel.</p></div>'
       })
     });
     if(!sent.ok)return res.status(502).send('Email provider rejected message');
