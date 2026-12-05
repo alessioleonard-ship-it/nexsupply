@@ -17,7 +17,8 @@ export const CATALOG = {
   "Bracelets": [
     { name: "Fournisseur 1", url: "https://shop333321600.v.weidian.com/item.html?itemID=7529779842&spider_token=63d3" },
     { name: "Fournisseur 2", url: "https://weidian.com/item.html?itemID=7539140039&spider_token=adf1" },
-    { name: "Fournisseur 3", url: "https://weidian.com/item.html?itemID=7474303559&spider_token=47fb" }
+    { name: "Fournisseur 3", url: "https://weidian.com/item.html?itemID=7474303559&spider_token=47fb" },
+    { name: "Fournisseur 4", url: "https://m.oopbuy.com/pages/goods/details?id=1069566688393&channel=1688&fromType=&sourceChannel=4&inviteCode=BBC2Q41U4&module_id=6&refer=f91e947d-7a9d-4f68-82a2-2645af98f50f&position=15" }
   ],
   "Portefeuilles": [
     { name: "Fournisseur 1", url: "https://weidian.com/item.html?itemID=7506692647" },
