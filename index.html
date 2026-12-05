@@ -65,7 +65,14 @@ h1 span{background:linear-gradient(100deg,#7665e8 10%,#20aabb 95%);-webkit-backg
 footer{color:#788399;border-top-color:#e6e9f1}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
-</style>
+
+/* Fonds colorés inspirés des palettes des marques (sans reproduire leurs logos) */
+.brand-logo.ralph{background:linear-gradient(135deg,#0b2444 0%,#123b2b 48%,#8d1e2d 100%);color:#fff}
+.brand-logo.burberry-ralph{background:linear-gradient(135deg,#d7c2a0 0%,#b49a75 42%,#28384d 43%,#28384d 58%,#8c2635 59%,#8c2635 66%,#e6d9c3 67%);color:#fff;text-shadow:0 2px 8px #332719}
+.brand-logo.chrome{background:linear-gradient(135deg,#111 0%,#343434 48%,#090909 100%);color:#f4f4f4}
+.brand-logo.lv-goyard{background:linear-gradient(135deg,#3b2119 0%,#775033 48%,#c9a45f 100%);color:#fff4d8}
+.brand-logo.nike-dior-newbalance{background:linear-gradient(110deg,#161616 0%,#343434 33%,#d7d9df 34%,#f2f2f2 66%,#8d1d2b 67%,#3b1720 100%);color:#fff}
+\n</style>
 </head>
 <body>
 <header><div class="logo">NEX<span>SUPPLY</span></div><nav><a href="#catalogue">Catalogue</a><a href="#fonctionnement">À propos</a></nav></header>
@@ -101,7 +108,7 @@ document.querySelectorAll('.category-group').forEach(group=>{
  const count=cards.length;
  const brands={'Pulls':'RALPH LAUREN','Doudounes':'BURBERRY · RALPH LAUREN','T-shirts':'RALPH LAUREN','Bracelets':'CHROME HEARTS','Portefeuilles':'LOUIS VUITTON · GOYARD','Chaussures':'NIKE · DIOR · NEW BALANCE'};
  const brand=brands[category]||category.toUpperCase();
- const brandClass=category==='Bracelets'?'chrome':category==='Portefeuilles'?'goyard':category==='Chaussures'?'nike':'ralph';
+ const brandClass=category==='Bracelets'?'chrome':category==='Portefeuilles'?'lv-goyard':category==='Chaussures'?'nike-dior-newbalance':category==='Doudounes'?'burberry-ralph':'ralph';
  const groupCount=group.querySelector('.group-count');
  if(groupCount) groupCount.textContent=count+' liens inclus';
  const card=document.createElement('article');
