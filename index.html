@@ -318,7 +318,7 @@ document.querySelectorAll('.category-group').forEach(group=>{
  const label=document.createElement('span');label.className='category';label.textContent=category.toUpperCase();
  const title=document.createElement('h3');title.textContent=category;
  const description=document.createElement('p');description.textContent=descriptionText;
- const buy=document.createElement('button');buy.type='button';buy.className='category-buy';buy.dataset.category=category;buy.textContent='Simuler l’accès — 4,99 € (test)';
+ const buy=document.createElement('button');buy.type='button';buy.className='category-buy';buy.dataset.category=category;buy.textContent='Accéder au fournisseur — 4,99 €';
  body.append(label,title,description,buy);card.append(thumb,body);grid.replaceChildren(card);
  group.querySelectorAll('.category-heading .category-buy').forEach(button=>button.remove());
 });
@@ -367,12 +367,12 @@ document.querySelectorAll('.category-group').forEach(group=>{
 
 const statusBox=document.getElementById('simulation-status');
 const params=new URLSearchParams(location.search);
-if(params.get('checkout')==='success'){statusBox.style.display='block';statusBox.textContent='Paiement de test confirmé. Le lien fournisseur sera envoyé par e-mail après confirmation Stripe. Aucun argent réel n’a été prélevé.';}
-if(params.get('checkout')==='cancel'){statusBox.style.display='block';statusBox.textContent='Paiement de test annulé. Aucun paiement n’a été effectué.';}
+if(params.get('checkout')==='success'){statusBox.style.display='block';statusBox.textContent='Simulation terminée. Le lien fournisseur sera envoyé par e-mail après confirmation. Aucun paiement réel n’a été encaissé.';}
+if(params.get('checkout')==='cancel'){statusBox.style.display='block';statusBox.textContent='Opération annulée. Aucun paiement n’a été effectué.';}
 document.querySelectorAll('.category-buy').forEach(button=>button.addEventListener('click',async()=>{
  const category=button.dataset.category;
  button.disabled=true;button.textContent='Préparation de la simulation…';
- statusBox.style.display='block';statusBox.textContent='Préparation du paiement de test de 4,99 €…';
+ statusBox.style.display='block';statusBox.textContent='Préparation de votre accès à 4,99 €…';
  try{
   const response=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({category})});
   const result=await response.json();if(!response.ok||!result.url)throw new Error(result.error||'Impossible de lancer Stripe.');
