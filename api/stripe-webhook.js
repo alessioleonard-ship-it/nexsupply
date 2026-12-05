@@ -73,8 +73,8 @@ export default async function handler(req,res) {
       method:'POST',
       headers:{Authorization:'Bearer '+resend,'Content-Type':'application/json','Idempotency-Key':'nexsupply-test-'+session.id},
       body:JSON.stringify({
-        from,to:[email],subject:'Vos liens NexSupply — paiement de test confirmé',
-        html:'<div style="font-family:Arial,sans-serif;line-height:1.6;color:#171323"><h2>Simulation Stripe confirmée</h2><p>Le paiement de <strong>4,99 € en mode test</strong> a été simulé.</p><p><strong>Aucun argent réel n’a été prélevé.</strong></p><p>Voici les liens pour '+itemLabel+' :</p><ol>'+linksHtml+'</ol><p style="font-size:12px;color:#666">E-mail de test NexSupply. Il ne constitue pas une preuve d’achat réel.</p></div>'
+        from,to:[email],subject:'Vos liens NexSupply — simulation terminée',
+        html:'<div style="font-family:Arial,sans-serif;line-height:1.6;color:#171323"><h2>Simulation Stripe confirmée</h2><p>La simulation du paiement de <strong>4,99 €</strong> est terminée.</p><p><strong>Aucun argent réel n’a été prélevé.</strong></p><p>Voici les liens pour '+itemLabel+' :</p><ol>'+linksHtml+'</ol><p style="font-size:12px;color:#666">Message automatique NexSupply. Cette simulation ne constitue pas un achat réel.</p></div>'
       })
     });
     if(!sent.ok)return res.status(502).send('Email provider rejected message');
