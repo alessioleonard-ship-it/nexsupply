@@ -66,10 +66,6 @@ export default async function handler(req,res) {
   const discountLine=discountPercent?'<p>Remise appliquée : <strong>'+discountPercent+' %</strong> (−'+((subtotalCents-amountPaid)/100).toFixed(2).replace('.',',')+' €).</p>':'';
 
   if(!email) return res.status(400).send('Missing customer email');
-  const safeCategory=escapeHtml(category);
-  const linksHtml=suppliers.map((item,index)=>'<li style="margin:10px 0"><strong>'+escapeHtml(item.name)+'</strong><br><a href="'+escapeHtml(item.url)+'">Ouvrir le lien fournisseur</a></li>').join('');
-  const itemLabel=category ? 'la catégorie <strong>'+safeCategory+'</strong>' : 'le fournisseur demandé';
-
   try{
     const sent=await fetch('https://api.resend.com/emails',{
       method:'POST',
