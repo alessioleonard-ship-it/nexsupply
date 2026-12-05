@@ -3,78 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXSUPPLY — Find your suppliers</title>
+<meta name="theme-color" content="#09090f">
+<title>NEXSUPPLY — Catalogue fournisseurs</title>
 <style>
 :root{--bg:#09090f;--panel:#14141e;--muted:#a5a5b5;--purple:#8b5cf6;--line:#29293a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial, sans-serif}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#09090fee;backdrop-filter:blur(12px)}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--purple)}
-nav a{color:#ddd;text-decoration:none;margin-left:25px;font-size:14px}
-.hero{padding:90px 7% 75px;background:radial-gradient(ellipse at 75% 20%,#5126a544,transparent 45%)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#09090fee;backdrop-filter:blur(12px);z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--purple)}nav a{color:#ddd;text-decoration:none;margin-left:25px;font-size:14px}
+.hero{padding:85px 7% 70px;background:radial-gradient(ellipse at 75% 20%,#5126a544,transparent 45%)}
 .tag{color:#c4b5fd;border:1px solid #6d4bb5;border-radius:30px;padding:8px 13px;font-size:12px}
-h1{font-size:clamp(42px,7vw,76px);line-height:1.02;max-width:760px;margin:28px 0 18px}
-h1 span{color:#a78bfa}.hero p{color:var(--muted);font-size:17px;line-height:1.6;max-width:550px}
-.btn{display:inline-block;background:var(--purple);color:white;text-decoration:none;border:0;border-radius:10px;padding:14px 20px;font-weight:bold;cursor:pointer;margin-top:18px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;max-width:760px;margin:28px 0 18px}h1 span{color:#a78bfa}
+.hero p{color:var(--muted);font-size:17px;line-height:1.6;max-width:570px}
+.btn{display:inline-block;background:var(--purple);color:white;text-decoration:none;border-radius:10px;padding:14px 20px;font-weight:bold;margin-top:18px}
 section{padding:55px 7%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 h2{font-size:30px;margin:0 0 10px}.muted{color:var(--muted)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}
-.filters button{background:var(--panel);color:#ddd;border:1px solid var(--line);padding:10px 15px;border-radius:30px;cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}.filters button{background:var(--panel);color:#ddd;border:1px solid var(--line);padding:10px 15px;border-radius:30px;cursor:pointer}
 .filters button.active{background:#33205a;border-color:var(--purple)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.thumb{height:230px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#211936,#171725)}.thumb img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s ease;padding:8px;box-sizing:border-box}.card:hover .thumb img{transform:scale(1.035)}.card:hover .thumb{filter:brightness(1.12)}
-#products .card:nth-child(1) .thumb{background-position:0% 0%}
-#products .card:nth-child(2) .thumb{background-position:50% 0%}
-#products .card:nth-child(3) .thumb{background-position:100% 0%}
-#products .card:nth-child(4) .thumb{background-position:0% 64.9%}
-#products .card:nth-child(5) .thumb{background-position:50% 64.9%}
-#products .card:nth-child(6) .thumb{background-position:100% 64.9%}
-.cardbody{padding:18px}.category{color:#b9a2ff;font-size:12px}.card h3{margin:9px 0}.price{font-size:21px;font-weight:bold}.card p{color:var(--muted);font-size:13px;min-height:34px}
-.card button{width:100%;padding:11px;border:1px solid #7652c8;border-radius:9px;color:white;background:#2c1c49;cursor:pointer}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:190px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#211936,#171725)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}.card:hover .thumb img{transform:scale(1.035)}
+.cardbody{padding:18px;display:flex;flex-direction:column;flex:1}.category{color:#b9a2ff;font-size:12px;letter-spacing:.5px}
+.card h3{margin:9px 0 7px;font-size:18px}.card p{color:var(--muted);font-size:13px;line-height:1.5;flex:1}
+.card a{display:block;text-align:center;padding:11px;border:1px solid #7652c8;border-radius:9px;color:white;background:#2c1c49;text-decoration:none;font-weight:bold}
+.card a:hover{background:#493078}
 .info{background:#11111a;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:25px}
-.step{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.step b{color:#b9a2ff;font-size:22px}footer{padding:30px 7%;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-dialog{background:#171723;color:white;border:1px solid #514070;border-radius:16px;max-width:420px;padding:25px}
-dialog::backdrop{background:#000b}dialog button{background:var(--purple);color:white;border:0;border-radius:8px;padding:11px 15px;cursor:pointer}
-@media(max-width:600px){nav a{margin-left:10px;font-size:12px}.hero{padding-top:65px}}
+.step{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.step b{color:#b9a2ff;font-size:22px}
+.notice{margin-top:24px;padding:16px;border:1px solid #514070;border-radius:12px;background:#171323;color:#cfc5e8;font-size:13px;line-height:1.6}
+footer{padding:30px 7%;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:600px){nav a{margin-left:10px;font-size:12px}.hero{padding-top:60px}header{padding:0 5%}section{padding:42px 5%}}
 </style>
 </head>
 <body>
-<header><div class="logo">NEX<span>SUPPLY</span></div><nav><a href="#catalogue">Catalogue</a><a href="#fonctionnement">Comment ça marche</a></nav></header>
+<header><div class="logo">NEX<span>SUPPLY</span></div><nav><a href="#catalogue">Catalogue</a><a href="#fonctionnement">À propos</a></nav></header>
 <main>
-<div class="hero"><span class="tag">TON ACCÈS AUX FOURNISSEURS</span><h1>Find your suppliers.<br><span>Build your business.</span></h1><p>Découvre une sélection de ressources et de fournisseurs réunis au même endroit. Consulte le catalogue et trouve les références qui t'intéressent.</p><a class="btn" href="#catalogue">Explorer le catalogue</a></div>
-<section id="catalogue"><div class="section-head"><div><h2>Le catalogue</h2><div class="muted">Des fiches présentées simplement.</div></div></div>
+<div class="hero"><span class="tag">ANNUAIRE DE FOURNISSEURS</span><h1>Find your suppliers.<br><span>Build your business.</span></h1><p>Retrouve les liens fournisseurs classés par catégorie dans un catalogue simple à consulter.</p><a class="btn" href="#catalogue">Explorer le catalogue</a></div>
+<section id="catalogue"><div class="section-head"><div><h2>Le catalogue</h2><div class="muted">16 liens répartis dans 6 catégories.</div></div></div>
 <div class="filters"><button class="active" data-filter="Tous">Tout</button><button data-filter="Pulls">Pulls</button><button data-filter="Doudounes">Doudounes</button><button data-filter="T-shirts">T-shirts</button><button data-filter="Bracelets">Bracelets</button><button data-filter="Portefeuilles">Portefeuilles</button><button data-filter="Chaussures">Chaussures</button></div>
 <div class="grid" id="products">
-<article class="card" data-cat="Pulls"><div class="thumb"><img src="https://images.unsplash.com/photo-1540285599115-11dfcdd9636f?auto=format&fit=crop&w=1200&q=95" alt="Pull en maille" loading="lazy"></div><div class="cardbody"><span class="category">PULLS</span><h3>Pulls</h3><div class="price">4,99 €</div><p>Accès fournisseur — livraison automatique après confirmation du paiement.</p><button onclick="buyItem('pulls',this)">Acheter — 4,99 €</button></div></article>
-<article class="card" data-cat="Doudounes"><div class="thumb"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1200&q=90" alt="Doudoune noire" loading="lazy"></div><div class="cardbody"><span class="category">DOUDOUNES</span><h3>Doudounes</h3><div class="price">5,90 €</div><p>Fiche fournisseur — informations à vérifier.</p><button onclick="buyItem('doudounes',this)">Acheter — 5,90 €</button></div></article>
-<article class="card" data-cat="T-shirts"><div class="thumb"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=90" alt="T-shirt blanc" loading="lazy"></div><div class="cardbody"><span class="category">T-SHIRTS</span><h3>T-shirts</h3><div class="price">3,90 €</div><p>Fiche fournisseur — informations à vérifier.</p><button onclick="buyItem('tshirts',this)">Acheter — 3,90 €</button></div></article>
-<article class="card" data-cat="Bracelets"><div class="thumb"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=90" alt="Bracelet" loading="lazy"></div><div class="cardbody"><span class="category">BRACELETS</span><h3>Bracelets</h3><div class="price">3,90 €</div><p>Fiche fournisseur — informations à vérifier.</p><button onclick="buyItem('bracelets',this)">Acheter — 3,90 €</button></div></article>
-<article class="card" data-cat="Portefeuilles"><div class="thumb"><img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=1200&q=90" alt="Portefeuille" loading="lazy"></div><div class="cardbody"><span class="category">PORTEFEUILLES</span><h3>Portefeuilles</h3><div class="price">4,50 €</div><p>Fiche fournisseur — informations à vérifier.</p><button onclick="buyItem('portefeuilles',this)">Acheter — 4,50 €</button></div></article>
-<article class="card" data-cat="Chaussures"><div class="thumb"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=90" alt="Chaussures" loading="lazy"></div><div class="cardbody"><span class="category">CHAUSSURES</span><h3>Chaussures</h3><div class="price">4,90 €</div><p>Fiche fournisseur — informations à vérifier.</p><button onclick="buyItem('chaussures',this)">Acheter — 4,90 €</button></div></article>
-</div></section>
-<section class="info" id="fonctionnement"><h2>Comment ça marche ?</h2><div class="steps"><div class="step"><b>01</b><h3>Explore</h3><p class="muted">Parcours les catégories du catalogue.</p></div><div class="step"><b>02</b><h3>Consulte</h3><p class="muted">Lis les informations disponibles sur chaque fiche.</p></div><div class="step"><b>03</b><h3>Accède</h3><p class="muted">Choisis une fiche et passe commande. L’accès sera envoyé par e-mail après confirmation du paiement, lorsque la livraison automatique sera configurée.</p></div></div></section>
+<article class="card" data-cat="T-shirts"><div class="thumb"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="T-shirt" loading="lazy"></div><div class="cardbody"><span class="category">T-SHIRTS</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://shop333321600.v.weidian.com/item.html?itemID=750665927" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="T-shirts"><div class="thumb"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="T-shirt" loading="lazy"></div><div class="cardbody"><span class="category">T-SHIRTS</span><h3>Fournisseur 2</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://weidian.com/item.html?itemID=7571978493&amp;spider_token=39ae" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Pulls"><div class="thumb"><img src="https://images.unsplash.com/photo-1540285599115-11dfcdd9636f?auto=format&fit=crop&w=900&q=85" alt="Pull" loading="lazy"></div><div class="cardbody"><span class="category">PULLS</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://shop333321600.v.weidian.com/item.html?itemID=7471420339&amp;spider_token=d066" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Pulls"><div class="thumb"><img src="https://images.unsplash.com/photo-1540285599115-11dfcdd9636f?auto=format&fit=crop&w=900&q=85" alt="Pull" loading="lazy"></div><div class="cardbody"><span class="category">PULLS</span><h3>Fournisseur 2</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://shop333321600.v.weidian.com/item.html?itemID=7532176253" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Doudounes"><div class="thumb"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85" alt="Veste" loading="lazy"></div><div class="cardbody"><span class="category">DOUDOUNES</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://weidian.com/item.html?itemID=7473969185&amp;spider_token=4b93" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Doudounes"><div class="thumb"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85" alt="Veste" loading="lazy"></div><div class="cardbody"><span class="category">DOUDOUNES</span><h3>Fournisseur 2</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://weidian.com/item.html?itemID=7471396531&amp;spider_token=18af" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Doudounes"><div class="thumb"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85" alt="Veste" loading="lazy"></div><div class="cardbody"><span class="category">DOUDOUNES</span><h3>Fournisseur 3</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://weidian.com/item.html?itemID=7471122763" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Chaussures"><div class="thumb"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Chaussures" loading="lazy"></div><div class="cardbody"><span class="category">CHAUSSURES</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://shop333321600.v.weidian.com/item.html?itemID=7460197935" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Chaussures"><div class="thumb"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Chaussures" loading="lazy"></div><div class="cardbody"><span class="category">CHAUSSURES</span><h3>Fournisseur 2</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://shop333321600.v.weidian.com/item.html?itemID=7508631816" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Chaussures"><div class="thumb"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Chaussures" loading="lazy"></div><div class="cardbody"><span class="category">CHAUSSURES</span><h3>Fournisseur 3</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://shop333321600.v.weidian.com/item.html?itemID=7468779428&amp;spider_token=66eb" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Portefeuilles"><div class="thumb"><img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85" alt="Portefeuille" loading="lazy"></div><div class="cardbody"><span class="category">PORTEFEUILLES</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://weidian.com/item.html?itemID=7506692647" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Portefeuilles"><div class="thumb"><img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85" alt="Portefeuille" loading="lazy"></div><div class="cardbody"><span class="category">PORTEFEUILLES</span><h3>Fournisseur 2</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://weidian.com/item.html?itemID=7460178133" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Portefeuilles"><div class="thumb"><img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85" alt="Portefeuille" loading="lazy"></div><div class="cardbody"><span class="category">PORTEFEUILLES</span><h3>Fournisseur 3</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://weidian.com/item.html?itemID=7520003371&amp;spider_token=9e5d" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Bracelets"><div class="thumb"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85" alt="Bracelet" loading="lazy"></div><div class="cardbody"><span class="category">BRACELETS</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://shop333321600.v.weidian.com/item.html?itemID=7529779842&amp;spider_token=63d3" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Bracelets"><div class="thumb"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85" alt="Bracelet" loading="lazy"></div><div class="cardbody"><span class="category">BRACELETS</span><h3>Fournisseur 2</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://weidian.com/item.html?itemID=7539140039&amp;spider_token=adf1" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+<article class="card" data-cat="Bracelets"><div class="thumb"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85" alt="Bracelet" loading="lazy"></div><div class="cardbody"><span class="category">BRACELETS</span><h3>Fournisseur 3</h3><p>Consulter la fiche externe du fournisseur.</p><a href="https://weidian.com/item.html?itemID=7474303559&amp;spider_token=47fb" target="_blank" rel="noopener noreferrer">Voir le fournisseur ↗</a></div></article>
+</div>
+<div class="notice">Information : ces boutons ouvrent des pages externes Weidian. NexSupply ne vérifie pas ici l'identité des vendeurs, l'authenticité des articles, leur conformité ni les conditions de livraison. Vérifie ces éléments directement auprès du vendeur avant toute commande. Aucun paiement n'est proposé sur ce site.</div>
+</section>
+<section class="info" id="fonctionnement"><h2>Comment ça marche ?</h2><div class="steps"><div class="step"><b>01</b><h3>Explore</h3><p class="muted">Choisis une catégorie dans le catalogue.</p></div><div class="step"><b>02</b><h3>Consulte</h3><p class="muted">Ouvre la fiche externe du fournisseur.</p></div><div class="step"><b>03</b><h3>Vérifie</h3><p class="muted">Renseigne-toi sur le vendeur, les articles et les conditions avant toute commande.</p></div></div></section>
 </main>
-<footer><span>© 2026 NEXSUPPLY</span><span>Catalogue indépendant — vérifie toujours les vendeurs et la conformité des produits.</span></footer>
-<dialog id="modal"><h2 id="modalTitle"></h2><p id="modalPrice"></p><p class="muted">Cette fiche est une démonstration. Le paiement et la livraison automatique d'un lien ne sont pas encore disponibles.</p><button onclick="document.getElementById('modal').close()">Fermer</button></dialog>
+<footer><span>© 2026 NEXSUPPLY</span><span>Catalogue de liens externes — aucun paiement sur ce site.</span></footer>
 <script>
-async function buyItem(item,button){
-  const original = button.textContent;
-  button.disabled = true;
-  button.textContent = 'Chargement…';
-  try {
-    const response = await fetch('/api/create-checkout-session', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item})});
-    const data = await response.json();
-    if (!response.ok || !data.url) throw new Error(data.error || 'Impossible de créer le paiement.');
-    window.location.href = data.url;
-  } catch (error) {
-    alert(error.message || 'Erreur de connexion à Stripe.');
-    button.disabled = false;
-    button.textContent = original;
-  }
-}
-function details(name,price){document.getElementById('modalTitle').textContent=name;document.getElementById('modalPrice').textContent='Prix indicatif : '+price;document.getElementById('modal').showModal()}
-document.querySelectorAll('.filters button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(card=>card.style.display=(btn.dataset.filter==='Tous'||card.dataset.cat===btn.dataset.filter)?'':'none')}))
+document.querySelectorAll('.filters button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(card=>card.style.display=(btn.dataset.filter==='Tous'||card.dataset.cat===btn.dataset.filter)?'':'none')}));
 </script>
-</body></html>
+</body>
+</html>
