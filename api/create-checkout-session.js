@@ -38,7 +38,8 @@ export default async function handler(req, res) {
   }
 
   const categoryLabel = categories.join(', ');
-  const mysterySupplier = categories.includes('Mystery Box') ? JSON.stringify(suppliersByCategory['Mystery Box'][0]) : '';
+  const mysterySupplier = categories.includes('Mystery Box') ? suppliersByCategory['Mystery Box'][0] : null;
+  const mysteryParts = mysterySupplier ? mysterySupplier.name.match(/^(.+) \((.+)\)$/) : null;
   const form = new URLSearchParams({
     mode: 'payment',
     success_url: 'https://nexsupply-two.vercel.app/?checkout=success',
@@ -51,7 +52,7 @@ export default async function handler(req, res) {
     'metadata[cart_categories]': JSON.stringify(categories),
     'metadata[discount_percent]': String(discountPercent),
     'metadata[subtotal_cents]': String(subtotal),
-    ...(mysterySupplier ? { 'metadata[mystery_supplier]': mysterySupplier } : {}),
+    ...(mysterySupplier && mysteryParts ? { 'metadata[mystery_supplier_name]': mysteryParts[1], 'metadata[mystery_supplier_category]': mysteryParts[2] } : {}),
     'metadata[category]': categories.length === 1 ? categories[0] : ''
   });
 
