@@ -32,7 +32,10 @@ export const CATALOG = {
   ],
   "Bonnet et casquette": [
     { name: "Fournisseur 1", url: "https://shop333321600.v.weidian.com/item.html?itemID=7468808914" },
-    { name: "Fournisseur 2", url: "https://weidian.com/item.html?itemID=7462058208" }
+    { name: "Fournisseur 2", url: "https://weidian.com/item.html?itemID=7462058208" },
+    { name: "Fournisseur 3", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7504926011" },
+    { name: "Fournisseur 4", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7462013994" },
+    { name: "Fournisseur 5", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7570571209" }
   ],
   "Mystery Box": []
 };
