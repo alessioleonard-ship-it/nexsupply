@@ -77,7 +77,7 @@ footer{color:#788399;border-top-color:#e6e9f1}
 .brand-logo.lv-goyard{background:linear-gradient(135deg,#3b2119 0%,#775033 48%,#c9a45f 100%);color:#fff4d8}
 .brand-logo.nike-dior-newbalance{background:linear-gradient(110deg,#161616 0%,#343434 33%,#d7d9df 34%,#f2f2f2 66%,#8d1d2b 67%,#3b1720 100%);color:#fff}
 
-/* Style dédié à la catégorie Mystery Box */\n.brand-logo.mystery{background:linear-gradient(135deg,#17152d 0%,#5747a6 52%,#1b8793 100%);color:#fff;font-family:Inter,system-ui,sans-serif;letter-spacing:3px;text-shadow:0 2px 14px #0005}\n\n/* Finition visuelle, lisibilité et responsive */
+/* Style dédié à la catégorie Mystery Box */\n.brand-logo.mystery{background:linear-gradient(135deg,#17152d 0%,#5747a6 52%,#1b8793 100%);color:#fff;font-family:Inter,system-ui,sans-serif;letter-spacing:3px;text-shadow:0 2px 14px #0005}\n.mystery-box-logo{width:100%;height:100%;min-height:190px;object-fit:cover;display:block}\n@media(max-width:520px){.mystery-box-logo{min-height:130px}}\n\n/* Finition visuelle, lisibilité et responsive */
 :root{--accent:#7060df;--accent2:#269eae;--ink:#172033;--soft-shadow:0 16px 42px rgba(37,47,78,.08)}
 body{overflow-x:hidden}
 header{min-height:76px;height:auto;gap:18px;padding-top:12px;padding-bottom:12px}
@@ -154,7 +154,7 @@ document.querySelectorAll('.category-group').forEach(group=>{
  const card=document.createElement('article');
  card.className='card category-product';card.dataset.cat=category;card.dataset.search=brand+' '+descriptionText;
  const thumb=document.createElement('div');thumb.className='thumb';
- const logo=document.createElement('div');logo.className='brand-logo '+brandClass;logo.textContent=brand;thumb.appendChild(logo);
+ if(category==='Mystery Box'){const logo=document.createElement('img');logo.src='/assets/mystery-box.svg';logo.alt='Boîte Mystery Box avec points d’interrogation';logo.className='mystery-box-logo';thumb.appendChild(logo);}else{const logo=document.createElement('div');logo.className='brand-logo '+brandClass;logo.textContent=brand;thumb.appendChild(logo);}
  const body=document.createElement('div');body.className='cardbody';
  const label=document.createElement('span');label.className='category';label.textContent=category.toUpperCase();
  const title=document.createElement('h3');title.textContent=category;
