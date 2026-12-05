@@ -67,7 +67,7 @@ document.querySelectorAll('.category-group').forEach(group=>{
  const groupCount=group.querySelector('.group-count');
  if(groupCount) groupCount.textContent=count+' liens inclus';
  const card=document.createElement('article');
- card.className='card category-product';
+ card.className='card category-product';card.dataset.cat=category;
  const thumb=document.createElement('div');thumb.className='thumb';
  const img=document.createElement('img');img.src=image;img.alt=alt;img.loading='lazy';thumb.appendChild(img);
  const body=document.createElement('div');body.className='cardbody';
@@ -76,7 +76,7 @@ document.querySelectorAll('.category-group').forEach(group=>{
  const description=document.createElement('p');description.textContent=count+' liens fournisseurs inclus dans cette catégorie. Tous les liens seront envoyés dans un seul e-mail après confirmation du paiement test.';
  const buy=document.createElement('button');buy.type='button';buy.className='category-buy';buy.dataset.category=category;buy.textContent='Accéder à la catégorie — 4,99 € (test)';
  body.append(label,title,description,buy);card.append(thumb,body);grid.replaceChildren(card);
- const headerBuy=group.querySelector('.category-heading .category-buy');if(headerBuy)headerBuy.remove();
+ group.querySelectorAll('.category-heading .category-buy').forEach(button=>button.remove());
 });
 
 const statusBox=document.getElementById('simulation-status');
