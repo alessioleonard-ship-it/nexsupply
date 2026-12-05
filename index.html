@@ -119,7 +119,7 @@ document.querySelectorAll('.category-group').forEach(group=>{
  const label=document.createElement('span');label.className='category';label.textContent=category.toUpperCase();
  const title=document.createElement('h3');title.textContent=category;
  const description=document.createElement('p');description.textContent=count+' liens fournisseurs inclus dans cette catégorie. Les liens seront envoyés par e-mail après confirmation du paiement de test.';
- const buy=document.createElement('button');buy.type='button';buy.className='category-buy';buy.dataset.category=category;buy.textContent='Payer 4,99 € (test)';
+ const buy=document.createElement('button');buy.type='button';buy.className='category-buy';buy.dataset.category=category;buy.textContent='Payer 4,99 €';
  body.append(label,title,description,buy);card.append(thumb,body);grid.replaceChildren(card);
  group.querySelectorAll('.category-heading .category-buy').forEach(button=>button.remove());
 });
@@ -137,7 +137,7 @@ document.querySelectorAll('.category-buy').forEach(button=>button.addEventListen
   const response=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({category})});
   const result=await response.json();if(!response.ok||!result.url)throw new Error(result.error||'Impossible de lancer Stripe.');
   location.href=result.url;
- }catch(error){statusBox.textContent=error.message||'Une erreur est survenue.';button.disabled=false;button.textContent='Réessayer — 4,99 € (test)';}
+ }catch(error){statusBox.textContent=error.message||'Une erreur est survenue.';button.disabled=false;button.textContent='Réessayer — 4,99 €';}
 }));
 
 </script>
