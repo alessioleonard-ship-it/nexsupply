@@ -13,47 +13,46 @@ export default async function handler(req, res) {
   }
 
   const { supplierUrl, supplierName, category } = req.body || {};
-  let suppliers = [];
-  let name = '';
-  if (typeof category === 'string' && Object.prototype.hasOwnProperty.call(CATALOG, category)) {
-    if (category === 'Mystery Box') {
+  const requested = Array.isArray(req.body?.categories) ? req.body.categories : (typeof category === 'string' ? [category] : []);
+  const categories = [...new Set(requested)];
+  if (!categories.length || categories.length > 20 || categories.some(item => typeof item !== 'string' || !Object.prototype.hasOwnProperty.call(CATALOG, item))) {
+    return res.status(400).json({ error: 'Sélection d’articles invalide.' });
+  }
+
+  const discountPercent = categories.length >= 5 ? 15 : categories.length === 4 ? 10 : categories.length === 3 ? 5 : categories.length === 2 ? 2 : 0;
+  const subtotal = categories.length * 499;
+  const discount = Math.round(subtotal * discountPercent / 100);
+  const total = subtotal - discount;
+  const suppliersByCategory = {};
+  for (const selected of categories) {
+    if (selected === 'Mystery Box') {
       const choices = Object.entries(CATALOG)
         .filter(([categoryName, items]) => categoryName !== 'Mystery Box' && Array.isArray(items))
         .flatMap(([categoryName, items]) => items.map(item => ({ ...item, category: categoryName })));
       if (!choices.length) return res.status(503).json({ error: 'Aucun fournisseur disponible pour la sélection aléatoire.' });
       const chosen = choices[Math.floor(Math.random() * choices.length)];
-      suppliers = [{ name: chosen.name + ' (' + chosen.category + ')', url: chosen.url }];
-      name = 'Mystery Box — fournisseur sélectionné au hasard';
+      suppliersByCategory[selected] = [{ name: chosen.name + ' (' + chosen.category + ')', url: chosen.url }];
     } else {
-      suppliers = CATALOG[category];
-      name = 'Catégorie ' + category;
+      suppliersByCategory[selected] = CATALOG[selected];
     }
-  } else {
-    let supplier;
-    try { supplier = new URL(typeof supplierUrl === 'string' ? supplierUrl : ''); }
-    catch { return res.status(400).json({ error: 'Lien fournisseur invalide.' }); }
-    const host = supplier.hostname.toLowerCase();
-    if (supplier.protocol !== 'https:' || !(host === 'weidian.com' || host.endsWith('.weidian.com'))) {
-      return res.status(400).json({ error: 'Seuls les liens Weidian sont autorisés.' });
-    }
-    const cleanName = typeof supplierName === 'string' ? supplierName.slice(0, 80).replace(/[<>]/g, '') : 'Accès fournisseur';
-    suppliers = [{ name: cleanName, url: supplier.href }];
-    name = cleanName;
   }
-  if (!suppliers.length) return res.status(400).json({ error: 'Catégorie inconnue.' });
+
+  const categoryLabel = categories.join(', ');
+  const mysterySupplier = categories.includes('Mystery Box') ? JSON.stringify(suppliersByCategory['Mystery Box'][0]) : '';
   const form = new URLSearchParams({
     mode: 'payment',
     success_url: 'https://nexsupply-two.vercel.app/?checkout=success',
     cancel_url: 'https://nexsupply-two.vercel.app/?checkout=cancel',
     'line_items[0][price_data][currency]': 'eur',
-    'line_items[0][price_data][unit_amount]': '499',
-    'line_items[0][price_data][product_data][name]': 'Accès fournisseur NexSupply — ' + name,
+    'line_items[0][price_data][unit_amount]': String(total),
+    'line_items[0][price_data][product_data][name]': categories.length > 1 ? 'Pack NexSupply — ' + categories.length + ' articles (' + discountPercent + '% de remise)' : 'Accès fournisseur NexSupply — ' + categoryLabel,
     'line_items[0][quantity]': '1',
     'billing_address_collection': 'auto',
-    'metadata[supplier_url]': suppliers[0].url,
-    'metadata[supplier_name]': name,
-    'metadata[category]': typeof category === 'string' && Object.prototype.hasOwnProperty.call(CATALOG, category) ? category : '',
-    ...(category === 'Mystery Box' ? { 'metadata[supplier_links]': JSON.stringify(suppliers) } : {})
+    'metadata[cart_categories]': JSON.stringify(categories),
+    'metadata[discount_percent]': String(discountPercent),
+    'metadata[subtotal_cents]': String(subtotal),
+    ...(mysterySupplier ? { 'metadata[mystery_supplier]': mysterySupplier } : {}),
+    'metadata[category]': categories.length === 1 ? categories[0] : ''
   });
 
   try {
