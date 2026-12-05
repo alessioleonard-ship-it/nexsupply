@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { CATALOG } from './catalog.js';
 
 export const config = { api: { bodyParser: false } };
 
@@ -39,20 +40,33 @@ export default async function handler(req,res) {
   const session=event.data?.object;
   if(!session || session.payment_status!=='paid') return res.status(200).json({received:true});
   const email=session.customer_details?.email || session.customer_email;
-  const rawUrl=session.metadata?.supplier_url;
-  const name=session.metadata?.supplier_name || 'Fournisseur';
-  let supplier;
-  try{supplier=new URL(rawUrl);}catch{return res.status(400).send('Invalid supplier URL');}
-  const host=supplier.hostname.toLowerCase();
-  if(supplier.protocol!=='https:' || !(host==='weidian.com'||host.endsWith('.weidian.com')) || !email) return res.status(400).send('Invalid checkout metadata');
-  const safeName=escapeHtml(name), safeUrl=escapeHtml(supplier.href);
+  const category=session.metadata?.category || '';
+  let suppliers=[];
+  if (category) {
+    if (!Object.prototype.hasOwnProperty.call(CATALOG, category)) return res.status(400).send('Unknown category');
+    try { suppliers=JSON.parse(session.metadata?.supplier_links || '[]'); } catch { return res.status(400).send('Invalid supplier list'); }
+    const expected=CATALOG[category];
+    if (!Array.isArray(suppliers) || suppliers.length!==expected.length || suppliers.some((item,i)=>item?.url!==expected[i].url || item?.name!==expected[i].name)) return res.status(400).send('Supplier list mismatch');
+  } else {
+    const rawUrl=session.metadata?.supplier_url;
+    let supplier;
+    try{supplier=new URL(rawUrl);}catch{return res.status(400).send('Invalid supplier URL');}
+    const host=supplier.hostname.toLowerCase();
+    if(supplier.protocol!=='https:' || !(host==='weidian.com'||host.endsWith('.weidian.com'))) return res.status(400).send('Invalid supplier URL');
+    suppliers=[{name:session.metadata?.supplier_name || 'Fournisseur',url:supplier.href}];
+  }
+  if(!email) return res.status(400).send('Missing customer email');
+  const safeCategory=escapeHtml(category);
+  const linksHtml=suppliers.map((item,index)=>'<li style="margin:10px 0"><strong>'+escapeHtml(item.name)+'</strong><br><a href="'+escapeHtml(item.url)+'">Ouvrir le lien fournisseur</a></li>').join('');
+  const itemLabel=category ? 'la catégorie <strong>'+safeCategory+'</strong>' : 'le fournisseur demandé';
+
   try{
     const sent=await fetch('https://api.resend.com/emails',{
       method:'POST',
       headers:{Authorization:'Bearer '+resend,'Content-Type':'application/json','Idempotency-Key':'nexsupply-test-'+session.id},
       body:JSON.stringify({
-        from,to:[email],subject:'Votre lien NexSupply — paiement de test confirmé',
-        html:'<div style="font-family:Arial,sans-serif;line-height:1.6;color:#171323"><h2>Simulation Stripe confirmée</h2><p>Le paiement de <strong>4,99 € en mode test</strong> a été simulé.</p><p><strong>Aucun argent réel n’a été prélevé.</strong></p><p>Voici le lien demandé pour : <strong>'+safeName+'</strong></p><p><a href="'+safeUrl+'">Ouvrir le lien fournisseur</a></p><p style="font-size:12px;color:#666">E-mail de test NexSupply. Il ne constitue pas une preuve d’achat réel.</p></div>'
+        from,to:[email],subject:'Vos liens NexSupply — paiement de test confirmé',
+        html:'<div style="font-family:Arial,sans-serif;line-height:1.6;color:#171323"><h2>Simulation Stripe confirmée</h2><p>Le paiement de <strong>4,99 € en mode test</strong> a été simulé.</p><p><strong>Aucun argent réel n’a été prélevé.</strong></p><p>Voici les liens pour '+itemLabel+' :</p><ol>'+linksHtml+'</ol><p style="font-size:12px;color:#666">E-mail de test NexSupply. Il ne constitue pas une preuve d’achat réel.</p></div>'
       })
     });
     if(!sent.ok)return res.status(502).send('Email provider rejected message');
