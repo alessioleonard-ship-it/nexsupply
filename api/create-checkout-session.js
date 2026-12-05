@@ -41,9 +41,6 @@ export default async function handler(req, res) {
     name = cleanName;
   }
   if (!suppliers.length) return res.status(400).json({ error: 'Catégorie inconnue.' });
-  const supplierLinks = JSON.stringify(suppliers);
-  if (supplierLinks.length > 500) return res.status(400).json({ error: 'Cette catégorie contient trop de liens.' });
-
   const form = new URLSearchParams({
     mode: 'payment',
     success_url: 'https://nexsupply-two.vercel.app/?checkout=success',
@@ -56,7 +53,7 @@ export default async function handler(req, res) {
     'metadata[supplier_url]': suppliers[0].url,
     'metadata[supplier_name]': name,
     'metadata[category]': typeof category === 'string' && Object.prototype.hasOwnProperty.call(CATALOG, category) ? category : '',
-    'metadata[supplier_links]': supplierLinks
+    ...(category === 'Mystery Box' ? { 'metadata[supplier_links]': JSON.stringify(suppliers) } : {})
   });
 
   try {
