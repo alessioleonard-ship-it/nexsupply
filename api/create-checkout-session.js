@@ -1,3 +1,5 @@
+import { CATALOG } from './catalog.js';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -10,16 +12,28 @@ export default async function handler(req, res) {
     return res.status(503).json({ error: 'Le mode test Stripe doit être configuré avec une clé sk_test_.' });
   }
 
-  const { supplierUrl, supplierName } = req.body || {};
-  let supplier;
-  try { supplier = new URL(typeof supplierUrl === 'string' ? supplierUrl : ''); }
-  catch { return res.status(400).json({ error: 'Lien fournisseur invalide.' }); }
-  const host = supplier.hostname.toLowerCase();
-  if (supplier.protocol !== 'https:' || !(host === 'weidian.com' || host.endsWith('.weidian.com'))) {
-    return res.status(400).json({ error: 'Seuls les liens Weidian sont autorisés.' });
+  const { supplierUrl, supplierName, category } = req.body || {};
+  let suppliers = [];
+  let name = '';
+  if (typeof category === 'string' && Object.prototype.hasOwnProperty.call(CATALOG, category)) {
+    suppliers = CATALOG[category];
+    name = 'Catégorie ' + category;
+  } else {
+    let supplier;
+    try { supplier = new URL(typeof supplierUrl === 'string' ? supplierUrl : ''); }
+    catch { return res.status(400).json({ error: 'Lien fournisseur invalide.' }); }
+    const host = supplier.hostname.toLowerCase();
+    if (supplier.protocol !== 'https:' || !(host === 'weidian.com' || host.endsWith('.weidian.com'))) {
+      return res.status(400).json({ error: 'Seuls les liens Weidian sont autorisés.' });
+    }
+    const cleanName = typeof supplierName === 'string' ? supplierName.slice(0, 80).replace(/[<>]/g, '') : 'Accès fournisseur';
+    suppliers = [{ name: cleanName, url: supplier.href }];
+    name = cleanName;
   }
+  if (!suppliers.length) return res.status(400).json({ error: 'Catégorie inconnue.' });
+  const supplierLinks = JSON.stringify(suppliers);
+  if (supplierLinks.length > 500) return res.status(400).json({ error: 'Cette catégorie contient trop de liens.' });
 
-  const name = typeof supplierName === 'string' ? supplierName.slice(0, 80).replace(/[<>]/g, '') : 'Accès fournisseur';
   const form = new URLSearchParams({
     mode: 'payment',
     success_url: 'https://nexsupply-two.vercel.app/?checkout=success',
@@ -29,8 +43,10 @@ export default async function handler(req, res) {
     'line_items[0][price_data][product_data][name]': 'Accès fournisseur NexSupply — ' + name,
     'line_items[0][quantity]': '1',
     'billing_address_collection': 'auto',
-    'metadata[supplier_url]': supplier.href,
-    'metadata[supplier_name]': name
+    'metadata[supplier_url]': suppliers[0].url,
+    'metadata[supplier_name]': name,
+    'metadata[category]': typeof category === 'string' && Object.prototype.hasOwnProperty.call(CATALOG, category) ? category : '',
+    'metadata[supplier_links]': supplierLinks
   });
 
   try {
