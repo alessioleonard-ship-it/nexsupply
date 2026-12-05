@@ -109,48 +109,6 @@ footer{padding-top:30px;padding-bottom:30px}
 @media(max-width:370px){.auth-actions{width:100%;margin-left:0}.auth-actions button{flex:1}.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.step:hover{transform:none}}
 
-
-/* NEXSUPPLY — améliorations UX */
-.catalog-extra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 20px}
-.catalog-extra select,.catalog-extra button{min-height:40px;border:1px solid #dfe4ee;border-radius:11px;background:#fff;color:#344057;padding:9px 13px;font:inherit;font-size:12px;font-weight:700}
-.catalog-extra button{cursor:pointer}
-.catalog-extra button[aria-pressed="true"]{background:#eeeaff;border-color:#a99df5;color:#5d4bc4}
-.catalog-extra .extra-count{font-size:12px;color:#68738a}
-.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.product-actions button{margin:0;min-height:40px}
-.product-actions .favorite-toggle{background:#fff;color:#5949b7;border:1px solid #d9d3f7;box-shadow:none}
-.product-actions .favorite-toggle[aria-pressed="true"]{background:#f4efff;border-color:#8c7ce8}
-.product-actions .details-toggle{background:#f5f7fb;color:#344057;border:1px solid #e1e6ef;box-shadow:none}
-#product-detail-dialog{width:min(560px,calc(100% - 28px));border:1px solid #e4e8f1;border-radius:22px;padding:0;box-shadow:0 24px 80px #17203333;color:#172033}
-#product-detail-dialog::backdrop{background:#11182788;backdrop-filter:blur(4px)}
-.detail-inner{padding:25px}.detail-inner h2{font-size:25px;margin:6px 0 10px}.detail-inner p{color:#65718a;line-height:1.75;font-size:14px}.detail-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.detail-close{border:0;background:#f0f2f7;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}.detail-note{padding:12px 14px;background:#fff8e9;border:1px solid #f0dfb8;border-radius:12px;color:#74664a;font-size:12px;line-height:1.6}.detail-inner .btn{margin-top:12px}
-.feature-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:24px 0 12px}
-.feature-tile{padding:17px;border:1px solid #e6e9f1;border-radius:16px;background:linear-gradient(145deg,#fff,#f8f9fd);text-decoration:none;transition:transform .2s,box-shadow .2s}
-.feature-tile:hover{transform:translateY(-3px);box-shadow:0 12px 25px #26304a12}
-.feature-tile strong{display:block;color:#202a3e;font-size:14px}.feature-tile span{display:block;color:#68738a;font-size:11px;margin-top:4px}
-.faq-section{max-width:1180px;margin:auto;padding:62px 24px}
-.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.faq-grid details{padding:17px 18px;border:1px solid #e5e9f1;border-radius:14px;background:#fff}
-.faq-grid summary{cursor:pointer;color:#202a3e;font-size:13px;font-weight:750}
-.faq-grid details p{color:#68738a;font-size:12px;line-height:1.7;margin:12px 0 0}
-.member-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:22px 0;padding:17px 19px;border:1px solid #e5e9f1;border-radius:16px;background:#fff}
-.member-panel strong{display:block;color:#202a3e;font-size:14px}.member-panel span{color:#68738a;font-size:12px}
-.site-footer{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.site-footer nav{display:flex;gap:15px;flex-wrap:wrap}.site-footer a{color:#68738a;text-decoration:none}.site-footer a:hover{color:#5d4bc4}
-@media(max-width:650px){.feature-strip{grid-template-columns:1fr}.faq-grid{grid-template-columns:1fr}.product-actions{grid-template-columns:1fr 1fr}.catalog-extra select{flex:1}}
-@media(prefers-reduced-motion:reduce){.feature-tile:hover{transform:none}}
-
-
-/* Vue dédiée aux articles favoris */
-#favorites-view{display:none;margin:20px 0 30px;padding:22px;border:1px solid #e4e8f1;border-radius:20px;background:#fbfcff}
-#favorites-view.is-open{display:block}
-.favorites-view-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.favorites-view-head h3{margin:0;color:#202a3e;font-size:20px}
-#favorites-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-#favorites-items .card{display:block!important}
-.favorites-empty{padding:24px;text-align:center;border:1px dashed #d8deea;border-radius:14px;color:#68738a;font-size:13px;background:#fff}
-#favorites-view .favorites-back{border:1px solid #dfe4ee;background:#fff;color:#344057;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}
-
 </style>
 </head>
 <body>
@@ -160,10 +118,6 @@ footer{padding-top:30px;padding-bottom:30px}
 <section id="catalogue"><div class="section-head"><div><h2>Explorer le catalogue</h2><div class="muted">17 liens · 7 catégories · fiches fournisseurs externes</div></div><div class="result-count" id="result-count">16 résultats</div></div>
 <div class="catalog-tools"><div class="search-wrap"><input id="catalog-search" type="search" placeholder="Rechercher une catégorie ou un fournisseur…" aria-label="Rechercher dans le catalogue"></div></div>
 <div class="filters"><button class="active" data-filter="Tous">Tout</button><button data-filter="Pulls">Pulls</button><button data-filter="Doudounes">Doudounes</button><button data-filter="T-shirts">T-shirts</button><button data-filter="Bracelets">Bracelets</button><button data-filter="Portefeuilles">Portefeuilles</button><button data-filter="Chaussures">Chaussures</button><button data-filter="Mystery Box">Mystery Box</button></div>
-<div class="feature-strip" aria-label="Catégories à découvrir"><a class="feature-tile" href="#catalogue" data-jump-category="Mystery Box"><strong>🎁 Mystery Box</strong><span>Découvrir la catégorie mystère</span></a><a class="feature-tile" href="#catalogue" data-jump-category="Chaussures"><strong>👟 Chaussures</strong><span>Explorer les liens référencés</span></a><a class="feature-tile" href="#catalogue" data-jump-category="Doudounes"><strong>🧥 Doudounes</strong><span>Voir la sélection du catalogue</span></a></div>
-<div class="catalog-extra" aria-label="Options du catalogue"><select id="catalog-sort" aria-label="Trier les catégories"><option value="default">Ordre du catalogue</option><option value="az">Catégorie A à Z</option><option value="za">Catégorie Z à A</option></select><button type="button" id="favorites-filter" aria-pressed="false">♡ Mes favoris</button><span class="extra-count" id="favorites-count">0 favori</span></div>
-<section id="favorites-view" aria-label="Mes articles favoris"><div class="favorites-view-head"><div><h3>♡ Mes articles favoris</h3><p class="muted">Retrouve ici les catégories que tu as enregistrées.</p></div><button type="button" class="favorites-back" id="favorites-back">← Retour au catalogue</button></div><div id="favorites-items"></div></section>
-<div class="member-panel" id="member-panel"><div><strong>Ton espace NEXSUPPLY</strong><span>Connecte-toi pour retrouver ton compte. Tes favoris sont conservés sur cet appareil.</span></div><button class="details-toggle" id="member-login" type="button">Ouvrir mon compte</button></div>
 <div id="simulation-status" role="status" aria-live="polite"></div><div id="products" class="category-groups"><section class="category-group" data-group="Pulls"><div class="category-heading"><div><span class="category-kicker">CATÉGORIE</span><h3>Pulls</h3></div><div><div><span class="group-count">2 fournisseurs</span> </div> </div></div><div class="grid"><article class="card" data-cat="Pulls"><div class="thumb"><img src="https://images.unsplash.com/photo-1540285599115-11dfcdd9636f?auto=format&fit=crop&w=900&q=85" alt="Pull" loading="lazy"></div><div class="cardbody"><span class="category">PULLS</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p></div></article>
 <article class="card" data-cat="Pulls"><div class="thumb"><img src="https://images.unsplash.com/photo-1540285599115-11dfcdd9636f?auto=format&fit=crop&w=900&q=85" alt="Pull" loading="lazy"></div><div class="cardbody"><span class="category">PULLS</span><h3>Fournisseur 2</h3><p>Consulter la fiche externe du fournisseur.</p></div></article></div></section><section class="category-group" data-group="Doudounes"><div class="category-heading"><div><span class="category-kicker">CATÉGORIE</span><h3>Doudounes</h3></div><div><div><div><div><span class="group-count">3 fournisseurs</span> </div> </div> </div> </div></div><div class="grid"><article class="card" data-cat="Doudounes"><div class="thumb"><img src="https://images.unsplash.com/photo-1769689387719-f11faac08cbe?auto=format&fit=crop&w=1200&q=85" alt="Veste" loading="lazy"></div><div class="cardbody"><span class="category">DOUDOUNES</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p></div></article>
 <article class="card" data-cat="Doudounes"><div class="thumb"><img src="https://images.unsplash.com/photo-1769689387719-f11faac08cbe?auto=format&fit=crop&w=1200&q=85" alt="Veste" loading="lazy"></div><div class="cardbody"><span class="category">DOUDOUNES</span><h3>Fournisseur 2</h3><p>Consulter la fiche externe du fournisseur.</p></div></article>
@@ -180,8 +134,7 @@ footer{padding-top:30px;padding-bottom:30px}
 </section>
 <div class="info-wrap" id="fonctionnement"><section class="info-inner"><h2>Simple, en trois étapes.</h2><p class="muted">Un parcours clair pour consulter les liens du catalogue.</p><div class="steps"><div class="step"><b>01</b><h3>Explore</h3><p class="muted">Choisis une catégorie dans le catalogue.</p></div><div class="step"><b>02</b><h3>Consulte</h3><p class="muted">Retrouve les informations et liens regroupés par catégorie.</p></div><div class="step"><b>03</b><h3>Vérifie</h3><p class="muted">Consulte directement les informations sur le site externe du vendeur.</p></div></div></section></div>
 </main>
-<section class="faq-section" id="faq"><h2>Questions fréquentes</h2><p class="muted">Les informations essentielles avant de consulter un site externe.</p><div class="faq-grid"><details><summary>Qu’est-ce que NEXSUPPLY ?</summary><p>NEXSUPPLY est un catalogue indépendant qui regroupe des liens vers des fiches externes. Le site ne fabrique pas et ne certifie pas les articles présentés.</p></details><details><summary>Les articles sont-ils authentiques ?</summary><p>NEXSUPPLY ne peut pas garantir l’authenticité, l’origine ou la conformité des articles proposés par des vendeurs tiers. Demande des preuves fiables au vendeur et évite tout article contrefait.</p></details><details><summary>Comment vérifier un fournisseur ?</summary><p>Vérifie son identité, les avis indépendants, les conditions de retour, les frais, les délais et les moyens de paiement proposés. Ne communique jamais tes mots de passe ou codes de sécurité.</p></details><details><summary>Que contient la Mystery Box ?</summary><p>Le fournisseur est sélectionné aléatoirement parmi les liens du catalogue. Le contenu, l’état, le prix et la conformité ne sont pas garantis : vérifie les informations directement auprès du vendeur.</p></details><details><summary>Les favoris sont-ils synchronisés ?</summary><p>Les favoris sont enregistrés localement sur cet appareil et ce navigateur. Ils ne sont pas encore synchronisés entre plusieurs appareils.</p></details><details><summary>Le paiement est-il réel ?</summary><p>Le parcours de paiement actuellement affiché est une simulation en mode test. Aucun paiement réel ne doit être effectué via cette démonstration.</p></details></div></section>
-<footer class="site-footer"><span>© 2026 NEXSUPPLY · Catalogue indépendant</span><nav aria-label="Liens utiles"><a href="#catalogue">Catalogue</a><a href="#faq">FAQ</a><a href="#fonctionnement">Fonctionnement</a><a href="#legal">Informations</a></nav><span id="legal">Liens externes indépendants · Vérifie toujours les vendeurs et les articles.</span></footer>
+<footer><span>© 2026 NEXSUPPLY</span><span>Catalogue de liens externes.</span></footer>
 <script>
 const filterButtons=[...document.querySelectorAll('.filters button')];const searchInput=document.getElementById('catalog-search');const resultCount=document.getElementById('result-count');let activeFilter='Tous';function updateCatalogue(){const query=searchInput.value.trim().toLocaleLowerCase('fr');let visible=0;document.querySelectorAll('.category-group').forEach(group=>{let groupVisible=0;const matchesCategory=activeFilter==='Tous'||group.dataset.group===activeFilter;group.querySelectorAll('.card').forEach(card=>{const searchable=(card.dataset.cat+' '+card.textContent+' '+(card.dataset.search||'')).toLocaleLowerCase('fr');const matchesSearch=searchable.includes(query);const show=matchesCategory&&matchesSearch;card.style.display=show?'':'none';if(show){visible++;groupVisible++;}});group.style.display=groupVisible?'':'none';});resultCount.textContent=visible+' catégorie'+(visible>1?'s':'');const empty=document.getElementById('catalog-empty');if(empty)empty.hidden=visible!==0;}filterButtons.forEach(btn=>btn.addEventListener('click',()=>{filterButtons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');activeFilter=btn.dataset.filter;updateCatalogue();}));searchInput.addEventListener('input',updateCatalogue);
 
@@ -226,75 +179,6 @@ document.querySelectorAll('.category-buy').forEach(button=>button.addEventListen
   location.href=result.url;
  }catch(error){statusBox.textContent=error.message||'Une erreur est survenue.';button.disabled=false;button.textContent='Réessayer la simulation';}
 }));
-
-
-/* Favoris, fiches détaillées, tri, espace membre et navigation rapide */
-(function(){
- const groups=[...document.querySelectorAll('.category-group')], sort=document.getElementById('catalog-sort'), favFilter=document.getElementById('favorites-filter'), favCount=document.getElementById('favorites-count');
- const key='nexsupply-favorites-v1';let favorites=[];try{favorites=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(favorites))favorites=[];}catch(e){favorites=[];}
- const save=()=>{try{localStorage.setItem(key,JSON.stringify(favorites));}catch(e){}};
- const detailCopy={
- 'Pulls':'Consulte les informations du vendeur concernant la composition, les tailles, les coloris, les délais et les conditions de retour.',
- 'Doudounes':'Vérifie la composition, les mesures, l’état, les photos réelles et les conditions de retour auprès du vendeur.',
- 'T-shirts':'Vérifie les tailles, les matières, les coloris et les photos réelles sur la fiche du vendeur.',
- 'Bracelets':'Demande les informations sur les matériaux, les dimensions, les finitions et les conditions de retour.',
- 'Portefeuilles':'Vérifie les matériaux, les dimensions, les finitions et l’origine annoncée par le vendeur.',
- 'Chaussures':'Consulte le guide des tailles et vérifie l’état, les matériaux, les photos et les conditions de retour.',
- 'Mystery Box':'Un fournisseur du catalogue est sélectionné au hasard. Le contenu et les caractéristiques sont inconnus avant vérification auprès du vendeur.'
- };
- const dlg=document.createElement('dialog');dlg.id='product-detail-dialog';dlg.innerHTML='<div class="detail-inner"><div class="detail-top"><span class="category">FICHE CATÉGORIE</span><button class="detail-close" type="button" aria-label="Fermer">×</button></div><h2></h2><p></p><div class="detail-note">NEXSUPPLY est un catalogue indépendant : aucune garantie d’authenticité, de qualité, de disponibilité ou de conformité n’est fournie pour les offres de tiers.</div><button class="category-buy" type="button">Retour au catalogue</button></div>';document.body.appendChild(dlg);
- const close=()=>dlg.close();dlg.querySelector('.detail-close').addEventListener('click',close);dlg.querySelector('.category-buy').addEventListener('click',close);dlg.addEventListener('click',e=>{if(e.target===dlg)close();});
- const favoritesView=document.getElementById('favorites-view'),favoritesItems=document.getElementById('favorites-items'),catalogue=document.getElementById('products');
- let favoritesOpen=false;
- function openFavorites(open){
-  favoritesOpen=open;favoritesView.classList.toggle('is-open',open);
-  catalogue.style.display=open?'none':'';
-  document.querySelector('.filters').style.display=open?'none':'';
-  document.querySelector('.catalog-extra').style.display=open?'none':'';
-  document.querySelector('.section-head').style.display=open?'none':'';
-  favFilter.setAttribute('aria-pressed',String(open));
-  favFilter.textContent=open?'← Retour au catalogue':'♡ Voir mes favoris';
-  if(open)renderFavorites();
- }
- function renderFavorites(){
-  favoritesItems.replaceChildren();
-  const saved=[...document.querySelectorAll('.category-product')].filter(card=>favorites.includes(card.dataset.cat));
-  if(!saved.length){const empty=document.createElement('div');empty.className='favorites-empty';empty.textContent='Tu n’as pas encore ajouté de catégorie à tes favoris. Appuie sur ♡ Favori dans le catalogue pour en enregistrer.';favoritesItems.appendChild(empty);return;}
-  saved.forEach(original=>{
-   const card=original.cloneNode(true);card.style.display='';card.querySelectorAll('button').forEach(btn=>btn.disabled=false);
-   const fav=card.querySelector('.favorite-toggle');if(fav){fav.textContent='♥ Retirer';fav.setAttribute('aria-pressed','true');fav.addEventListener('click',()=>{favorites=favorites.filter(x=>x!==original.dataset.cat);save();refresh();});}
-   const details=card.querySelector('.details-toggle');if(details)details.addEventListener('click',()=>{dlg.querySelector('h2').textContent=original.dataset.cat;dlg.querySelector('.detail-inner>p').textContent=detailCopy[original.dataset.cat]||'Consulte les informations disponibles auprès du vendeur.';dlg.showModal();});
-   const buy=card.querySelector('.category-buy');if(buy)buy.addEventListener('click',()=>original.querySelector('.category-buy')?.click());
-   favoritesItems.appendChild(card);
-  });
- }
- function refresh(){
-  favCount.textContent=favorites.length+' favori'+(favorites.length>1?'s':'');
-  document.querySelectorAll('.category-product').forEach(card=>{
-   const cat=card.dataset.cat,btn=card.querySelector('.favorite-toggle');if(btn){const on=favorites.includes(cat);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'♥ Enregistré':'♡ Favori';}
-  });
-  if(favoritesOpen)renderFavorites();
- }
- document.querySelectorAll('.category-product').forEach(card=>{
-   const cat=card.dataset.cat, actions=card.querySelector('.product-actions');
-   const btn=actions&&actions.querySelector('.favorite-toggle');if(btn){const on=favorites.includes(cat);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'♥ Enregistré':'♡ Favori';}
-   const group=card.closest('.category-group');const shown=(!favFilter||favFilter.getAttribute('aria-pressed')!=='true'||favorites.includes(cat));
-   if(group){group.style.display=shown&&card.style.display!=='none'?'':'none';}
-  });
- }
- document.querySelectorAll('.category-product').forEach(card=>{
-  const cat=card.dataset.cat, body=card.querySelector('.cardbody'), buy=body.querySelector('.category-buy');
-  const actions=document.createElement('div');actions.className='product-actions';
-  const fav=document.createElement('button');fav.type='button';fav.className='favorite-toggle';fav.addEventListener('click',()=>{favorites=favorites.includes(cat)?favorites.filter(x=>x!==cat):[...favorites,cat];save();refresh();});
-  const detail=document.createElement('button');detail.type='button';detail.className='details-toggle';detail.textContent='Voir la fiche';detail.addEventListener('click',()=>{dlg.querySelector('h2').textContent=cat;dlg.querySelector('.detail-inner>p').textContent=detailCopy[cat]||'Consulte les informations disponibles auprès du vendeur.';dlg.showModal();});
-  actions.append(fav,detail);body.insertBefore(actions,buy); 
- });
- if(favFilter)favFilter.addEventListener('click',()=>openFavorites(!favoritesOpen));const back=document.getElementById('favorites-back');if(back)back.addEventListener('click',()=>openFavorites(false));
- if(sort)sort.addEventListener('change',()=>{const sorted=[...groups];if(sort.value==='az')sorted.sort((a,b)=>a.dataset.group.localeCompare(b.dataset.group,'fr'));if(sort.value==='za')sorted.sort((a,b)=>b.dataset.group.localeCompare(a.dataset.group,'fr'));const root=document.getElementById('products');sorted.forEach(g=>root.appendChild(g));});
- document.querySelectorAll('[data-jump-category]').forEach(tile=>tile.addEventListener('click',()=>{const cat=tile.dataset.jumpCategory;const btn=document.querySelector('.filters button[data-filter="'+cat+'"]');if(btn)btn.click();}));
- const login=document.getElementById('member-login');if(login)login.addEventListener('click',()=>{if(window.Clerk&&Clerk.openSignIn)Clerk.openSignIn();else{document.getElementById('clerk-sign-in')?.click();}});
- refresh();
-})();
 
 </script>
 
