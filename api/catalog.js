@@ -1,7 +1,11 @@
 export const CATALOG = {
   "Pulls": [
     { name: "Fournisseur 1", url: "https://shop333321600.v.weidian.com/item.html?itemID=7471420339&spider_token=d066" },
-    { name: "Fournisseur 2", url: "https://shop333321600.v.weidian.com/item.html?itemID=7532176253" }
+    { name: "Fournisseur 2", url: "https://shop333321600.v.weidian.com/item.html?itemID=7532176253" },
+    { name: "Fournisseur 3", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7507102484" },
+    { name: "Fournisseur 4", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7473775113" },
+    { name: "Fournisseur 5", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7396883484" },
+    { name: "Fournisseur 6", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7476228052" }
   ],
   "Doudounes": [
     { name: "Fournisseur 1", url: "https://weidian.com/item.html?itemID=7473969185&spider_token=4b93" },
