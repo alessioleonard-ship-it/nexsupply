@@ -18,7 +18,7 @@ h1{font-size:clamp(43px,6.4vw,76px);line-height:1.02;letter-spacing:-3px;max-wid
 section{padding:72px 24px;max-width:1180px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}h2{font-size:32px;letter-spacing:-1px;margin:0 0 8px}.muted{color:var(--muted);font-size:14px}
 .catalog-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:28px 0 15px}.search-wrap{position:relative;flex:1;min-width:220px}.search-wrap:before{content:"⌕";position:absolute;left:15px;top:8px;color:#9eabc0;font-size:23px}.search-wrap input{width:100%;background:#101827;border:1px solid var(--line);border-radius:11px;color:white;padding:13px 15px 13px 43px;font:inherit;font-size:13px;outline:none}.search-wrap input:focus{border-color:#8b7cff;box-shadow:0 0 0 3px #8b7cff20}.result-count{font-size:12px;color:var(--muted)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 25px}.filters button{background:#101827;color:#b9c5d8;border:1px solid var(--line);padding:9px 14px;border-radius:30px;cursor:pointer;font:inherit;font-size:12px;font-weight:700;transition:all .2s}.filters button:hover{border-color:#8174e9;color:white}.filters button.active{background:#7868ed22;border-color:#9286ff;color:#d5d0ff}
-.category-groups{display:grid;gap:34px}.category-group{min-width:0}.category-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #ffffff14}.category-heading h3{margin:3px 0 0;font-size:21px;letter-spacing:-.4px}.category-buy{background:linear-gradient(110deg,#5142a8,#6552c5);border:1px solid #887aff80;border-radius:10px;color:#fff;padding:10px 14px;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}.category-buy:hover{filter:brightness(1.15)}.category-buy:disabled{opacity:.6;cursor:wait}.category-kicker{font-size:9px;letter-spacing:1.5px;font-weight:850;color:#9e94ff}.group-count{font-size:11px;color:var(--muted);background:#ffffff08;border:1px solid #ffffff12;padding:6px 10px;border-radius:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.category-groups{display:grid;gap:34px}.category-group{min-width:0}.category-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #ffffff14}.category-heading h3{margin:3px 0 0;font-size:21px;letter-spacing:-.4px}.category-buy{background:linear-gradient(110deg,#5142a8,#6552c5);border:1px solid #887aff80;border-radius:10px;color:#fff;padding:12px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;width:100%;margin-top:auto}.category-buy:hover{filter:brightness(1.15)}.category-buy:disabled{opacity:.6;cursor:wait}.category-kicker{font-size:9px;letter-spacing:1.5px;font-weight:850;color:#9e94ff}.group-count{font-size:11px;color:var(--muted);background:#ffffff08;border:1px solid #ffffff12;padding:6px 10px;border-radius:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .card{background:linear-gradient(160deg,#141e30,#0f1725);border:1px solid #ffffff12;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}.card:hover{transform:translateY(-5px);border-color:#8b7cff70;box-shadow:0 18px 40px #0004}
 .thumb{height:185px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#242445,#17273a)}.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}.card:hover .thumb img{transform:scale(1.055)}
 .cardbody{padding:18px;display:flex;flex-direction:column;flex:1}.category{color:#a99eff;font-size:10px;font-weight:850;letter-spacing:1.3px}.card h3{margin:8px 0 6px;font-size:17px;letter-spacing:-.2px}.card p{color:var(--muted);font-size:12px;line-height:1.65;flex:1;margin:0 0 18px}.card button{display:block;width:100%;text-align:center;padding:12px;border:1px solid #887aff80;border-radius:10px;color:white;background:linear-gradient(110deg,#5142a8,#6552c5);font-weight:750;cursor:pointer;font-size:12px;transition:filter .2s,transform .2s}.card button:hover{filter:brightness(1.15);transform:translateY(-1px)}.card button:disabled{opacity:.6;cursor:wait}#simulation-status{display:none;margin:18px 0;padding:14px 16px;border:1px solid #7163ce66;border-radius:12px;background:#17172c;color:#e0ddff;line-height:1.6;font-size:13px}
@@ -55,6 +55,30 @@ footer{padding:28px max(6%,calc((100% - 1180px)/2));color:#8290a6;font-size:11px
 <footer><span>© 2026 NEXSUPPLY</span><span>Catalogue de liens externes — paiements Stripe en mode test uniquement.</span></footer>
 <script>
 const filterButtons=[...document.querySelectorAll('.filters button')];const searchInput=document.getElementById('catalog-search');const resultCount=document.getElementById('result-count');let activeFilter='Tous';function updateCatalogue(){const query=searchInput.value.trim().toLocaleLowerCase('fr');let visible=0;document.querySelectorAll('.category-group').forEach(group=>{let groupVisible=0;const matchesCategory=activeFilter==='Tous'||group.dataset.group===activeFilter;group.querySelectorAll('.card').forEach(card=>{const matchesSearch=(card.dataset.cat+' '+card.querySelector('h3').textContent).toLocaleLowerCase('fr').includes(query);const show=matchesCategory&&matchesSearch;card.style.display=show?'':'none';if(show){visible++;groupVisible++;}});group.style.display=groupVisible?'':'none';});resultCount.textContent=visible+' résultat'+(visible>1?'s':'');}filterButtons.forEach(btn=>btn.addEventListener('click',()=>{filterButtons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');activeFilter=btn.dataset.filter;updateCatalogue();}));searchInput.addEventListener('input',updateCatalogue);
+
+/* Afficher une seule fiche produit par catégorie ; les liens restent groupés côté serveur. */
+document.querySelectorAll('.category-group').forEach(group=>{
+ const category=group.dataset.group;
+ const grid=group.querySelector('.grid');
+ const cards=[...grid.querySelectorAll('.card')];
+ const count=cards.length;
+ const image=cards[0]?.querySelector('.thumb img')?.getAttribute('src')||'';
+ const alt=cards[0]?.querySelector('.thumb img')?.getAttribute('alt')||category;
+ const groupCount=group.querySelector('.group-count');
+ if(groupCount) groupCount.textContent=count+' liens inclus';
+ const card=document.createElement('article');
+ card.className='card category-product';
+ const thumb=document.createElement('div');thumb.className='thumb';
+ const img=document.createElement('img');img.src=image;img.alt=alt;img.loading='lazy';thumb.appendChild(img);
+ const body=document.createElement('div');body.className='cardbody';
+ const label=document.createElement('span');label.className='category';label.textContent=category.toUpperCase();
+ const title=document.createElement('h3');title.textContent=category;
+ const description=document.createElement('p');description.textContent=count+' liens fournisseurs inclus dans cette catégorie. Tous les liens seront envoyés dans un seul e-mail après confirmation du paiement test.';
+ const buy=document.createElement('button');buy.type='button';buy.className='category-buy';buy.dataset.category=category;buy.textContent='Accéder à la catégorie — 4,99 € (test)';
+ body.append(label,title,description,buy);card.append(thumb,body);grid.replaceChildren(card);
+ const headerBuy=group.querySelector('.category-heading .category-buy');if(headerBuy)headerBuy.remove();
+});
+
 const statusBox=document.getElementById('simulation-status');
 const params=new URLSearchParams(location.search);
 if(params.get('checkout')==='success'){statusBox.style.display='block';statusBox.textContent='Paiement de test confirmé. Le lien fournisseur sera envoyé par e-mail après confirmation Stripe. Aucun argent réel n’a été prélevé.';}
