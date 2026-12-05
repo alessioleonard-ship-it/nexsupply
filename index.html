@@ -81,7 +81,7 @@ footer{color:#788399;border-top-color:#e6e9f1}
 <section id="catalogue"><div class="section-head"><div><h2>Explorer le catalogue</h2><div class="muted">16 liens · 6 catégories · fiches fournisseurs externes</div></div><div class="result-count" id="result-count">16 résultats</div></div>
 <div class="catalog-tools"><div class="search-wrap"><input id="catalog-search" type="search" placeholder="Rechercher une catégorie ou un fournisseur…" aria-label="Rechercher dans le catalogue"></div></div>
 <div class="filters"><button class="active" data-filter="Tous">Tout</button><button data-filter="Pulls">Pulls</button><button data-filter="Doudounes">Doudounes</button><button data-filter="T-shirts">T-shirts</button><button data-filter="Bracelets">Bracelets</button><button data-filter="Portefeuilles">Portefeuilles</button><button data-filter="Chaussures">Chaussures</button></div>
-<div id="products" class="category-groups"><section class="category-group" data-group="Pulls"><div class="category-heading"><div><span class="category-kicker">CATÉGORIE</span><h3>Pulls</h3></div><div><div><span class="group-count">2 fournisseurs</span> </div> </div></div><div class="grid"><article class="card" data-cat="Pulls"><div class="thumb"><img src="https://images.unsplash.com/photo-1540285599115-11dfcdd9636f?auto=format&fit=crop&w=900&q=85" alt="Pull" loading="lazy"></div><div class="cardbody"><span class="category">PULLS</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p></div></article>
+<div id="simulation-status" role="status" aria-live="polite" style="display:none;margin:18px 0;padding:14px 16px;border:1px solid #d9d2ff;border-radius:12px;background:#f2efff;color:#493b9c"></div><div id="products" class="category-groups"><section class="category-group" data-group="Pulls"><div class="category-heading"><div><span class="category-kicker">CATÉGORIE</span><h3>Pulls</h3></div><div><div><span class="group-count">2 fournisseurs</span> </div> </div></div><div class="grid"><article class="card" data-cat="Pulls"><div class="thumb"><img src="https://images.unsplash.com/photo-1540285599115-11dfcdd9636f?auto=format&fit=crop&w=900&q=85" alt="Pull" loading="lazy"></div><div class="cardbody"><span class="category">PULLS</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p></div></article>
 <article class="card" data-cat="Pulls"><div class="thumb"><img src="https://images.unsplash.com/photo-1540285599115-11dfcdd9636f?auto=format&fit=crop&w=900&q=85" alt="Pull" loading="lazy"></div><div class="cardbody"><span class="category">PULLS</span><h3>Fournisseur 2</h3><p>Consulter la fiche externe du fournisseur.</p></div></article></div></section><section class="category-group" data-group="Doudounes"><div class="category-heading"><div><span class="category-kicker">CATÉGORIE</span><h3>Doudounes</h3></div><div><div><div><div><span class="group-count">3 fournisseurs</span> </div> </div> </div> </div></div><div class="grid"><article class="card" data-cat="Doudounes"><div class="thumb"><img src="https://images.unsplash.com/photo-1769689387719-f11faac08cbe?auto=format&fit=crop&w=1200&q=85" alt="Veste" loading="lazy"></div><div class="cardbody"><span class="category">DOUDOUNES</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p></div></article>
 <article class="card" data-cat="Doudounes"><div class="thumb"><img src="https://images.unsplash.com/photo-1769689387719-f11faac08cbe?auto=format&fit=crop&w=1200&q=85" alt="Veste" loading="lazy"></div><div class="cardbody"><span class="category">DOUDOUNES</span><h3>Fournisseur 2</h3><p>Consulter la fiche externe du fournisseur.</p></div></article>
 <article class="card" data-cat="Doudounes"><div class="thumb"><img src="https://images.unsplash.com/photo-1769689387719-f11faac08cbe?auto=format&fit=crop&w=1200&q=85" alt="Veste" loading="lazy"></div><div class="cardbody"><span class="category">DOUDOUNES</span><h3>Fournisseur 3</h3><p>Consulter la fiche externe du fournisseur.</p></div></article></div></section><section class="category-group" data-group="T-shirts"><div class="category-heading"><div><span class="category-kicker">CATÉGORIE</span><h3>T-shirts</h3></div><span class="group-count">2 fournisseurs</span></div><div class="grid"><article class="card" data-cat="T-shirts"><div class="thumb"><img src="https://images.unsplash.com/photo-1769032214032-a91aa5bbf0d1?auto=format&fit=crop&w=1200&q=85" alt="T-shirt" loading="lazy"></div><div class="cardbody"><span class="category">T-SHIRTS</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p></div></article>
@@ -118,11 +118,27 @@ document.querySelectorAll('.category-group').forEach(group=>{
  const body=document.createElement('div');body.className='cardbody';
  const label=document.createElement('span');label.className='category';label.textContent=category.toUpperCase();
  const title=document.createElement('h3');title.textContent=category;
- const description=document.createElement('p');description.textContent=count+' liens fournisseurs inclus dans cette catégorie. Les liens de cette catégorie sont regroupés ici.';
- body.append(label,title,description);card.append(thumb,body);grid.replaceChildren(card);
+ const description=document.createElement('p');description.textContent=count+' liens fournisseurs inclus dans cette catégorie. Les liens seront envoyés par e-mail après confirmation du paiement de test.';
+ const buy=document.createElement('button');buy.type='button';buy.className='category-buy';buy.dataset.category=category;buy.textContent='Payer 4,99 € (test)';
+ body.append(label,title,description,buy);card.append(thumb,body);grid.replaceChildren(card);
  group.querySelectorAll('.category-heading .category-buy').forEach(button=>button.remove());
 });
 
+
+const statusBox=document.getElementById('simulation-status');
+const params=new URLSearchParams(location.search);
+if(params.get('checkout')==='success'){statusBox.style.display='block';statusBox.textContent='Paiement de test confirmé. Le lien fournisseur sera envoyé par e-mail après confirmation Stripe. Aucun argent réel n’a été prélevé.';}
+if(params.get('checkout')==='cancel'){statusBox.style.display='block';statusBox.textContent='Paiement de test annulé. Aucun paiement n’a été effectué.';}
+document.querySelectorAll('.category-buy').forEach(button=>button.addEventListener('click',async()=>{
+ const category=button.dataset.category;
+ button.disabled=true;button.textContent='Ouverture de Stripe…';
+ statusBox.style.display='block';statusBox.textContent='Préparation du paiement de test de 4,99 €…';
+ try{
+  const response=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({category})});
+  const result=await response.json();if(!response.ok||!result.url)throw new Error(result.error||'Impossible de lancer Stripe.');
+  location.href=result.url;
+ }catch(error){statusBox.textContent=error.message||'Une erreur est survenue.';button.disabled=false;button.textContent='Réessayer — 4,99 € (test)';}
+}));
 
 </script>
 </body>
