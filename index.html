@@ -406,6 +406,33 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(
 @media(prefers-reduced-motion:reduce){#site-intro{transition:opacity .15s,visibility .15s}#site-intro *{animation:none!important}.intro-wordmark,.intro-caption,.intro-progress{opacity:1;transform:none}}
 
 </style>
+
+<style>
+/* Assistant IA NexSupply */
+#ns-chat-launch{position:fixed;right:22px;bottom:22px;z-index:9990;border:0;border-radius:999px;padding:13px 18px;background:linear-gradient(135deg,#8274ff,#5a51d6);color:#fff;font:700 14px inherit;box-shadow:0 12px 35px #6658d955;display:flex;align-items:center;gap:10px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#ns-chat-launch:hover{transform:translateY(-3px);box-shadow:0 16px 40px #6658d977}
+.ns-chat-dot{width:9px;height:9px;background:#67e8c1;border-radius:50%;box-shadow:0 0 0 4px #67e8c12a}
+#ns-chat-panel{position:fixed;right:22px;bottom:86px;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100dvh - 120px));z-index:9991;background:#101727;border:1px solid #35415c;border-radius:20px;box-shadow:0 24px 80px #0009;display:none;overflow:hidden;color:#f4f7ff;flex-direction:column}
+#ns-chat-panel.open{display:flex;animation:nsChatIn .22s ease-out}
+@keyframes nsChatIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.ns-chat-head{padding:16px;background:linear-gradient(120deg,#292451,#172b3a);display:flex;align-items:center;gap:11px}
+.ns-chat-avatar{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#8b7cff,#55cbd5);display:grid;place-items:center;font-weight:900;color:white}
+.ns-chat-head strong{display:block;font-size:14px}.ns-chat-head small{color:#b8c2d6;font-size:11px}
+#ns-chat-close{margin-left:auto;border:0;background:#ffffff18;color:white;border-radius:9px;width:32px;height:32px;font-size:20px;cursor:pointer}
+#ns-chat-messages{padding:15px;display:flex;flex-direction:column;gap:10px;overflow:auto;flex:1}
+.ns-chat-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.ns-chat-msg.bot{align-self:flex-start;background:#202c40;border:1px solid #34425b;border-bottom-left-radius:5px}
+.ns-chat-msg.user{align-self:flex-end;background:#6257d9;color:#fff;border-bottom-right-radius:5px}
+.ns-chat-msg.error{color:#ffc4c4}
+.ns-chat-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #2c3850;background:#111a2a}
+#ns-chat-input{flex:1;min-width:0;border:1px solid #39465f;border-radius:12px;background:#0b1220;color:#fff;padding:11px 12px;font:inherit;font-size:13px;outline:none}
+#ns-chat-input:focus{border-color:#8b7cff}
+#ns-chat-send{border:0;border-radius:12px;background:#7769ee;color:#fff;font-weight:700;padding:0 15px;cursor:pointer}
+#ns-chat-send:disabled{opacity:.55;cursor:wait}
+.ns-chat-note{padding:0 14px 10px;color:#8f9db3;font-size:10px;background:#111a2a}
+@media(max-width:520px){#ns-chat-launch{right:14px;bottom:14px;padding:12px 15px}#ns-chat-panel{right:10px;bottom:76px;width:calc(100vw - 20px);height:min(520px,calc(100dvh - 95px))}}
+@media(prefers-reduced-motion:reduce){#ns-chat-panel.open{animation:none}#ns-chat-launch{transition:none}}
+</style>
 </head>
 <body>
 <div id="site-intro" aria-hidden="true"><div class="intro-content"><div class="intro-mark"><span>N</span></div><div class="intro-wordmark">NEX<span>SUPPLY</span></div><div class="intro-caption">SUPPLIER CATALOGUE</div><div class="intro-credit">by Aless92</div><div class="intro-progress"></div></div></div>
@@ -613,5 +640,35 @@ window.addEventListener('load', async function () {
 })();
 </script>
 
+
+<div id="ns-chat-panel" aria-label="Assistant NexSupply" aria-hidden="true">
+ <div class="ns-chat-head"><div class="ns-chat-avatar">N</div><div><strong>Assistant NexSupply</strong><small><span class="ns-chat-dot" style="display:inline-block;vertical-align:middle"></span> En ligne · Réponse IA</small></div><button id="ns-chat-close" type="button" aria-label="Fermer">×</button></div>
+ <div id="ns-chat-messages" aria-live="polite"><div class="ns-chat-msg bot">Salut ! 👋 Je suis l’assistant NexSupply. Je peux répondre à tes questions sur les catégories, les tarifs, les réductions et le fonctionnement du site.</div></div>
+ <form class="ns-chat-compose" id="ns-chat-form"><input id="ns-chat-input" maxlength="700" autocomplete="off" placeholder="Pose ta question…" aria-label="Votre question"><button id="ns-chat-send" type="submit">Envoyer</button></form>
+ <div class="ns-chat-note">Les réponses sont générées par IA. Ne partage aucune donnée bancaire ou personnelle.</div>
+</div>
+<button id="ns-chat-launch" type="button" aria-expanded="false"><span class="ns-chat-dot"></span> Une question ?</button>
+<script>
+(()=>{
+ const launch=document.getElementById('ns-chat-launch'),panel=document.getElementById('ns-chat-panel'),close=document.getElementById('ns-chat-close'),form=document.getElementById('ns-chat-form'),input=document.getElementById('ns-chat-input'),send=document.getElementById('ns-chat-send'),messages=document.getElementById('ns-chat-messages');
+ if(!launch||!panel)return;
+ const history=[];
+ function toggle(open){panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',String(!open));launch.setAttribute('aria-expanded',String(open));if(open)input.focus();}
+ function add(text,who='bot',error=false){const el=document.createElement('div');el.className='ns-chat-msg '+who+(error?' error':'');el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;}
+ launch.addEventListener('click',()=>toggle(!panel.classList.contains('open')));close.addEventListener('click',()=>toggle(false));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const question=input.value.trim();if(!question||send.disabled)return;
+  add(question,'user');history.push({role:'user',content:question});if(history.length>12)history.splice(0,2);input.value='';send.disabled=true;send.textContent='…';
+  const pending=add('Je réfléchis…','bot');
+  try{
+   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||'Le service est momentanément indisponible.');
+   pending.textContent=data.reply;history.push({role:'assistant',content:data.reply});
+  }catch(err){pending.textContent=err.message||'Impossible de répondre pour le moment. Réessaie dans un instant.';pending.classList.add('error');}
+  finally{send.disabled=false;send.textContent='Envoyer';messages.scrollTop=messages.scrollHeight;input.focus();}
+ });
+})();
+</script>
 </body>
 </html>
