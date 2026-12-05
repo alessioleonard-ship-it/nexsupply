@@ -49,11 +49,11 @@ export default async function handler(req,res) {
   const suppliers=[];
   for(const category of categories){
     if(category==='Mystery Box'){
-      let chosen;
-      try{chosen=JSON.parse(session.metadata?.mystery_supplier || 'null');}catch{return res.status(400).send('Invalid Mystery Box supplier');}
-      const allowed=Object.entries(CATALOG).filter(([name,items])=>name!=='Mystery Box'&&Array.isArray(items)).flatMap(([name,items])=>items.map(item=>({name:item.name+' ('+name+')',url:item.url})));
-      if(!chosen||!allowed.some(item=>item.name===chosen.name&&item.url===chosen.url))return res.status(400).send('Mystery Box supplier mismatch');
-      suppliers.push({name:'Mystery Box — '+chosen.name,url:chosen.url});
+      const chosenName=session.metadata?.mystery_supplier_name;
+      const chosenCategory=session.metadata?.mystery_supplier_category;
+      const chosen=Array.isArray(CATALOG[chosenCategory])?CATALOG[chosenCategory].find(item=>item.name===chosenName):null;
+      if(!chosen||chosenCategory==='Mystery Box')return res.status(400).send('Mystery Box supplier mismatch');
+      suppliers.push({name:'Mystery Box — '+chosen.name+' ('+chosenCategory+')',url:chosen.url});
     }else{
       suppliers.push(...CATALOG[category].map(item=>({name:category+' — '+item.name,url:item.url})));
     }
