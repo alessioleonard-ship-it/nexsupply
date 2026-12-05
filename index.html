@@ -134,6 +134,8 @@ footer{padding-top:30px;padding-bottom:30px}
 
 /* Recherche avancée et tri du catalogue */
 .catalog-tools{align-items:center}.catalog-clear,.catalog-tools select{min-height:44px;border:1px solid #dfe4ee;border-radius:11px;background:#fff;color:#45516a;padding:0 13px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.catalog-clear:hover,.catalog-tools select:focus{border-color:#8b7bea;color:#5d4ac4;outline:none}.catalog-sort-label{font-size:12px;color:#68738a;font-weight:700;white-space:nowrap}.catalog-tools select{min-width:125px}@media(max-width:520px){.catalog-tools{gap:8px}.search-wrap{flex-basis:100%}.catalog-clear{flex:1}.catalog-sort-label{margin-left:2px}.catalog-tools select{flex:1}}
+/* Palette inspirée des maisons citées, sans reprendre leurs logos officiels */
+.brand-logo.headwear{background:linear-gradient(125deg,#2c211b 0%,#9b7954 32%,#173b2b 33%,#244c38 58%,#26364d 59%,#17243a 78%,#8d2637 79%,#5b1d2b 100%);color:#fff;font-family:Georgia,"Times New Roman",serif;letter-spacing:1.5px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -169,9 +171,9 @@ document.querySelectorAll('.category-group').forEach(group=>{
  const category=group.dataset.group;
  const grid=group.querySelector('.grid');
  const cards=[...grid.querySelectorAll('.card')];
- const supplierCounts={'Pulls':2,'Doudounes':5,'T-shirts':2,'Bracelets':4,'Portefeuilles':3,'Chaussures':3,'Bonnet et casquette':2,'Mystery Box':0};
+ const supplierCounts={'Pulls':2,'Doudounes':5,'T-shirts':2,'Bracelets':4,'Portefeuilles':3,'Chaussures':3,'Bonnet et casquette':5,'Mystery Box':0};
  const count=supplierCounts[category]??cards.length;
- const brands={'Pulls':'RALPH LAUREN','Doudounes':'BURBERRY · RALPH LAUREN','T-shirts':'RALPH LAUREN','Bracelets':'CHROME HEARTS','Portefeuilles':'LOUIS VUITTON · GOYARD','Chaussures':'NIKE · DIOR · NEW BALANCE','Bonnet et casquette':'BONNET · CASQUETTE','Mystery Box':'MYSTERY BOX'};
+ const brands={'Pulls':'RALPH LAUREN','Doudounes':'BURBERRY · RALPH LAUREN','T-shirts':'RALPH LAUREN','Bracelets':'CHROME HEARTS','Portefeuilles':'LOUIS VUITTON · GOYARD','Chaussures':'NIKE · DIOR · NEW BALANCE','Bonnet et casquette':'LOUIS VUITTON · GUCCI · MONCLER','Mystery Box':'MYSTERY BOX'};
  const descriptions={'Pulls':'Une sélection de pulls et de mailles au style casual. Consulte les fiches externes pour vérifier les tailles, les coloris, les matières et les disponibilités.','Doudounes':'Des modèles de vestes et doudounes pour différentes saisons et silhouettes. Vérifie la composition, les mesures et les détails de chaque article auprès du vendeur.','T-shirts':'Des t-shirts aux coupes et styles variés pour compléter une tenue au quotidien. Les fiches externes précisent les tailles, coloris et caractéristiques disponibles.','Bracelets':'Une sélection d’accessoires et de bracelets pour varier les styles. Consulte les informations du vendeur concernant les matériaux, dimensions et finitions.','Portefeuilles':'Des portefeuilles et petits accessoires de maroquinerie. Vérifie les dimensions, les matériaux, les finitions et les conditions du vendeur avant toute décision.','Chaussures':'Une sélection de sneakers et de chaussures aux styles variés. Consulte les guides de tailles et vérifie les détails, la disponibilité et les conditions de vente.','Bonnet et casquette':'Une sélection de bonnets et de casquettes. Consulte les fiches externes pour vérifier les modèles, les tailles et les disponibilités.','Mystery Box':'Un fournisseur du catalogue est sélectionné au hasard à chaque demande. Le contenu exact, l’état, le prix et la conformité de l’article ne sont pas garantis par NEXSUPPLY : vérifie toutes les informations directement auprès du vendeur.'};
  const brand=brands[category]||category.toUpperCase();
  const descriptionText=descriptions[category]||'Consulte la fiche externe pour découvrir les caractéristiques et les disponibilités.';
