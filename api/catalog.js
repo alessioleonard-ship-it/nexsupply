@@ -13,7 +13,11 @@ export const CATALOG = {
     { name: "Fournisseur 3", url: "https://weidian.com/item.html?itemID=7471122763" },
     { name: "Fournisseur 4", url: "https://m.oopbuy.com/pages/goods/details?id=1091261632001&channel=1688&fromType=&sourceChannel=4&inviteCode=BBC2Q41U4&module_id=6&refer=2f378fa7-c66f-47fc-b6ab-aed472c54fea&position=0" },
     { name: "Fournisseur 5", url: "https://m.oopbuy.com/pages/goods/details?id=1081302119010&channel=1688&fromType=&sourceChannel=4&inviteCode=BBC2Q41U4&module_id=6&refer=208713f9-8263-46bf-a325-dcf57ba82f1f&position=0" }
-  ],
+,
+    { name: "Fournisseur 6", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7507125960" },
+    { name: "Fournisseur 7", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7460188333" },
+    { name: "Fournisseur 8", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7396893701" },
+    { name: "Fournisseur 9", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7466903565" }  ],
   "T-shirts": [
     { name: "Fournisseur 1", url: "https://shop333321600.v.weidian.com/item.html?itemID=750665927" },
     { name: "Fournisseur 2", url: "https://weidian.com/item.html?itemID=7571978493&spider_token=39ae" }
