@@ -41,5 +41,12 @@ export const CATALOG = {
     { name: "Fournisseur 4", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7462013994" },
     { name: "Fournisseur 5", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7570571209" }
   ],
+  "Running": [
+    { name: "Fournisseur 1", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7460105547" },
+    { name: "Fournisseur 2", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7462070058" },
+    { name: "Fournisseur 3", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7462005554" },
+    { name: "Fournisseur 4", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7473084722" },
+    { name: "Fournisseur 5", url: "https://m.oopbuy.com/pages/goods/details?channelId=weidian&spuNo=7506718327" }
+  ],
   "Mystery Box": []
 };
