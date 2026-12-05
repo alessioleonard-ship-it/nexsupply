@@ -8,104 +8,54 @@ async function readRawBody(req) {
   return Buffer.concat(chunks);
 }
 
-function verifyStripeSignature(rawBody, signatureHeader, secret) {
-  if (!signatureHeader) return false;
-  const parts = signatureHeader.split(',').map(part => part.split('='));
+function verifyStripeSignature(rawBody, header, secret) {
+  if (!header) return false;
+  const parts = header.split(',').map(part => part.split('='));
   const timestamp = parts.find(([key]) => key === 't')?.[1];
   const signatures = parts.filter(([key]) => key === 'v1').map(([, value]) => value);
-  if (!timestamp || !/^\d+$/.test(timestamp) || !signatures.length) return false;
-  if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
-
-  const expected = createHmac('sha256', secret)
-    .update(timestamp + '.' + rawBody.toString('utf8'))
-    .digest('hex');
-
+  if (!timestamp || !/^\d+$/.test(timestamp) || !signatures.length || Math.abs(Date.now()/1000-Number(timestamp))>300) return false;
+  const expected = createHmac('sha256', secret).update(timestamp+'.'+rawBody.toString('utf8')).digest('hex');
   return signatures.some(signature => {
     if (!/^[a-f0-9]{64}$/i.test(signature)) return false;
-    const a = Buffer.from(signature, 'hex');
-    const b = Buffer.from(expected, 'hex');
-    return a.length === b.length && timingSafeEqual(a, b);
+    const a=Buffer.from(signature,'hex'), b=Buffer.from(expected,'hex');
+    return a.length===b.length && timingSafeEqual(a,b);
   });
 }
-
 function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[char]));
+  return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).send('Method not allowed');
-  }
-
-  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-  const resendKey = process.env.RESEND_API_KEY;
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
-  if (!webhookSecret || !resendKey || !fromEmail) {
-    return res.status(500).send('Webhook email configuration missing');
-  }
-
-  const rawBody = await readRawBody(req);
-  if (!verifyStripeSignature(rawBody, req.headers['stripe-signature'], webhookSecret)) {
-    return res.status(400).send('Invalid Stripe signature');
-  }
-
+export default async function handler(req,res) {
+  if(req.method!=='POST'){res.setHeader('Allow','POST');return res.status(405).send('Method not allowed');}
+  const secret=process.env.STRIPE_TEST_WEBHOOK_SECRET;
+  const resend=process.env.RESEND_API_KEY, from=process.env.RESEND_FROM_EMAIL;
+  if(!secret || !resend || !from) return res.status(503).send('Test webhook/email configuration missing');
+  const raw=await readRawBody(req);
+  if(!verifyStripeSignature(raw,req.headers['stripe-signature'],secret)) return res.status(400).send('Invalid signature');
   let event;
-  try {
-    event = JSON.parse(rawBody.toString('utf8'));
-  } catch {
-    return res.status(400).send('Invalid event body');
-  }
-
-  if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)) {
-    return res.status(200).json({ received: true });
-  }
-
-  const session = event.data && event.data.object;
-  if (!session || session.payment_status !== 'paid') {
-    return res.status(200).json({ received: true });
-  }
-
-  const item = session.metadata && session.metadata.item;
-  const products = {
-    pulls: { name: 'Pulls', link: process.env.SUPPLIER_LINK_PULLS },
-    doudounes: { name: 'Doudounes', link: process.env.SUPPLIER_LINK_DOUDOUNES },
-    tshirts: { name: 'T-shirts', link: process.env.SUPPLIER_LINK_TSHIRTS },
-    bracelets: { name: 'Bracelets', link: process.env.SUPPLIER_LINK_BRACELETS },
-    portefeuilles: { name: 'Portefeuilles', link: process.env.SUPPLIER_LINK_PORTEFEUILLES },
-    chaussures: { name: 'Chaussures', link: process.env.SUPPLIER_LINK_CHAUSSURES }
-  };
-
-  const product = products[item];
-  const email = session.customer_details?.email || session.customer_email;
-  if (!product || !product.link || !email || !/^https:\/\//i.test(product.link)) {
-    return res.status(500).send('Missing product link or customer email');
-  }
-
-  const safeName = escapeHtml(product.name);
-  const safeLink = escapeHtml(product.link);
-  try {
-    const emailResponse = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: 'Bearer ' + resendKey,
-        'Content-Type': 'application/json',
-        'Idempotency-Key': 'stripe-checkout-' + session.id
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [email],
-        subject: 'Ton accès fournisseur NEXSUPPLY – ' + product.name,
-        html: '<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#222"><h2>Merci pour ton achat !</h2><p>Ton paiement a bien été confirmé.</p><p>Voici ton accès fournisseur pour <strong>' + safeName + '</strong> :</p><p><a href="' + safeLink + '" style="display:inline-block;padding:12px 18px;background:#7655e8;color:#fff;text-decoration:none;border-radius:8px">Accéder au fournisseur</a></p><p>Merci de faire confiance à NEXSUPPLY.</p></div>'
+  try{event=JSON.parse(raw.toString('utf8'));}catch{return res.status(400).send('Invalid event');}
+  if(event.livemode!==false) return res.status(400).send('Only Stripe test-mode events are accepted');
+  if(!['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(event.type)) return res.status(200).json({received:true});
+  const session=event.data?.object;
+  if(!session || session.payment_status!=='paid') return res.status(200).json({received:true});
+  const email=session.customer_details?.email || session.customer_email;
+  const rawUrl=session.metadata?.supplier_url;
+  const name=session.metadata?.supplier_name || 'Fournisseur';
+  let supplier;
+  try{supplier=new URL(rawUrl);}catch{return res.status(400).send('Invalid supplier URL');}
+  const host=supplier.hostname.toLowerCase();
+  if(supplier.protocol!=='https:' || !(host==='weidian.com'||host.endsWith('.weidian.com')) || !email) return res.status(400).send('Invalid checkout metadata');
+  const safeName=escapeHtml(name), safeUrl=escapeHtml(supplier.href);
+  try{
+    const sent=await fetch('https://api.resend.com/emails',{
+      method:'POST',
+      headers:{Authorization:'Bearer '+resend,'Content-Type':'application/json','Idempotency-Key':'nexsupply-test-'+session.id},
+      body:JSON.stringify({
+        from,to:[email],subject:'Votre lien NexSupply — paiement de test confirmé',
+        html:'<div style="font-family:Arial,sans-serif;line-height:1.6;color:#171323"><h2>Simulation Stripe confirmée</h2><p>Le paiement de <strong>4,99 € en mode test</strong> a été simulé.</p><p><strong>Aucun argent réel n’a été prélevé.</strong></p><p>Voici le lien demandé pour : <strong>'+safeName+'</strong></p><p><a href="'+safeUrl+'">Ouvrir le lien fournisseur</a></p><p style="font-size:12px;color:#666">E-mail de test NexSupply. Il ne constitue pas une preuve d’achat réel.</p></div>'
       })
     });
-    if (!emailResponse.ok) {
-      return res.status(502).send('Email provider rejected the message');
-    }
-    return res.status(200).json({ received: true, emailSent: true });
-  } catch {
-    return res.status(500).send('Email delivery failed');
-  }
+    if(!sent.ok)return res.status(502).send('Email provider rejected message');
+    return res.status(200).json({received:true,emailSent:true});
+  }catch{return res.status(502).send('Email delivery failed');}
 }
