@@ -64,7 +64,7 @@ export default async function handler(req, res) {
     });
     const data = await response.json();
     if (!response.ok || !data.url) {
-      return res.status(502).json({ error: 'Stripe n’a pas pu créer la session de test.' });
+      return res.status(502).json({ error: 'Stripe n’a pas pu préparer le paiement.' });
     }
     return res.status(200).json({ url: data.url });
   } catch {
