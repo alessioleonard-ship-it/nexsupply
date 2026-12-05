@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+<title id="title">Mystery Box</title><desc id="desc">Boîte mystérieuse ouverte avec des points d’interrogation lumineux.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17152d"/><stop offset=".55" stop-color="#5747a6"/><stop offset="1" stop-color="#1b8793"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3a6"/><stop offset=".5" stop-color="#ffbf48"/><stop offset="1" stop-color="#e77a24"/></linearGradient>
+ <linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#35304e"/><stop offset="1" stop-color="#11101e"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffcf61" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf61" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="20"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="9"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="640" height="480" rx="28" fill="url(#bg)"/>
+<circle cx="320" cy="210" r="175" fill="url(#glow)" filter="url(#blur)"/>
+<g fill="none" stroke="#ffe29a" stroke-linecap="round" opacity=".8"><path d="M320 45v45M210 85l24 35M430 85l-24 35M140 180l42 8M500 180l-42 8" stroke-width="4"/></g>
+<g fill="url(#gold)" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle"><text x="320" y="185" font-size="128">?</text><text x="195" y="150" font-size="46">?</text><text x="445" y="150" font-size="46">?</text></g>
+<g filter="url(#shadow)" stroke="#ffca59" stroke-width="5" stroke-linejoin="round">
+ <path d="M160 238l160-80 160 80-160 83z" fill="#26223a"/>
+ <path d="M160 238l160 83v112l-160-76z" fill="url(#box)"/>
+ <path d="M480 238l-160 83v112l160-76z" fill="#171526"/>
+ <path d="M160 238l-48-55 163-70 45 45z" fill="#8d623d"/>
+ <path d="M480 238l48-55-163-70-45 45z" fill="#b17b42"/>
+</g>
+<path d="M320 321v112" stroke="#ffca59" stroke-width="5" opacity=".8"/>
+<ellipse cx="320" cy="445" rx="190" ry="13" fill="#ffbf48" opacity=".3" filter="url(#blur)"/>
+<g fill="url(#gold)" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle"><text x="240" y="370" font-size="76">?</text><text x="400" y="370" font-size="76">?</text></g>
+</svg>
