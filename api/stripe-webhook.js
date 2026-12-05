@@ -58,9 +58,10 @@ export default async function handler(req,res) {
       suppliers.push(...CATALOG[category].map(item=>({name:category+' — '+item.name,url:item.url})));
     }
   }
-  const email=session.customer_details?.email || session.customer_email;
-  const subtotalCents=Number(session.metadata?.subtotal_cents || categories.length*499);
+  const subtotalCents=categories.length*499;
   const amountPaid=Number(session.amount_total || 0);
+  const expectedTotal=subtotalCents-Math.round(subtotalCents*discountPercent/100);
+  if(amountPaid!==expectedTotal) return res.status(400).send('Order total mismatch');
   const linksHtml=suppliers.map(item=>'<li style="margin:10px 0"><strong>'+escapeHtml(item.name)+'</strong><br><a href="'+escapeHtml(item.url)+'">Ouvrir le lien fournisseur</a></li>').join('');
   const itemLabel=categories.map(escapeHtml).join(', ');
   const discountLine=discountPercent?'<p>Remise appliquée : <strong>'+discountPercent+' %</strong> (−'+((subtotalCents-amountPaid)/100).toFixed(2).replace('.',',')+' €).</p>':'';
