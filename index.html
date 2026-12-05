@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXSUPPLY — Find your suppliers</title>
+<style>
+:root{--bg:#09090f;--panel:#14141e;--muted:#a5a5b5;--purple:#8b5cf6;--line:#29293a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial, sans-serif}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#09090fee;backdrop-filter:blur(12px)}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--purple)}
+nav a{color:#ddd;text-decoration:none;margin-left:25px;font-size:14px}
+.hero{padding:90px 7% 75px;background:radial-gradient(ellipse at 75% 20%,#5126a544,transparent 45%)}
+.tag{color:#c4b5fd;border:1px solid #6d4bb5;border-radius:30px;padding:8px 13px;font-size:12px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;max-width:760px;margin:28px 0 18px}
+h1 span{color:#a78bfa}.hero p{color:var(--muted);font-size:17px;line-height:1.6;max-width:550px}
+.btn{display:inline-block;background:var(--purple);color:white;text-decoration:none;border:0;border-radius:10px;padding:14px 20px;font-weight:bold;cursor:pointer;margin-top:18px}
+section{padding:55px 7%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+h2{font-size:30px;margin:0 0 10px}.muted{color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}
+.filters button{background:var(--panel);color:#ddd;border:1px solid var(--line);padding:10px 15px;border-radius:30px;cursor:pointer}
+.filters button.active{background:#33205a;border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.thumb{height:155px;display:grid;place-items:center;font-size:62px;background:linear-gradient(135deg,#211936,#171725)}
+.cardbody{padding:18px}.category{color:#b9a2ff;font-size:12px}.card h3{margin:9px 0}.price{font-size:21px;font-weight:bold}.card p{color:var(--muted);font-size:13px;min-height:34px}
+.card button{width:100%;padding:11px;border:1px solid #7652c8;border-radius:9px;color:white;background:#2c1c49;cursor:pointer}
+.info{background:#11111a;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:25px}
+.step{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.step b{color:#b9a2ff;font-size:22px}footer{padding:30px 7%;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+dialog{background:#171723;color:white;border:1px solid #514070;border-radius:16px;max-width:420px;padding:25px}
+dialog::backdrop{background:#000b}dialog button{background:var(--purple);color:white;border:0;border-radius:8px;padding:11px 15px;cursor:pointer}
+@media(max-width:600px){nav a{margin-left:10px;font-size:12px}.hero{padding-top:65px}}
+</style>
+</head>
+<body>
+<header><div class="logo">NEX<span>SUPPLY</span></div><nav><a href="#catalogue">Catalogue</a><a href="#fonctionnement">Comment ça marche</a></nav></header>
+<main>
+<div class="hero"><span class="tag">TON ACCÈS AUX FOURNISSEURS</span><h1>Find your suppliers.<br><span>Build your business.</span></h1><p>Découvre une sélection de ressources et de fournisseurs réunis au même endroit. Consulte le catalogue et trouve les références qui t'intéressent.</p><a class="btn" href="#catalogue">Explorer le catalogue</a></div>
+<section id="catalogue"><div class="section-head"><div><h2>Le catalogue</h2><div class="muted">Des fiches présentées simplement.</div></div></div>
+<div class="filters"><button class="active" data-filter="Tous">Tout</button><button data-filter="Vêtements">Vêtements</button><button data-filter="Accessoires">Accessoires</button><button data-filter="Maison">Maison</button></div>
+<div class="grid" id="products">
+<article class="card" data-cat="Vêtements"><div class="thumb">👕</div><div class="cardbody"><span class="category">VÊTEMENTS</span><h3>Collection Essentials</h3><div class="price">4,90 €</div><p>Fiche fournisseur — informations à vérifier.</p><button onclick="details('Collection Essentials','4,90 €')">Voir les détails</button></div></article>
+<article class="card" data-cat="Vêtements"><div class="thumb">👟</div><div class="cardbody"><span class="category">VÊTEMENTS</span><h3>Sélection Sneakers</h3><div class="price">5,90 €</div><p>Fiche fournisseur — informations à vérifier.</p><button onclick="details('Sélection Sneakers','5,90 €')">Voir les détails</button></div></article>
+<article class="card" data-cat="Accessoires"><div class="thumb">👜</div><div class="cardbody"><span class="category">ACCESSOIRES</span><h3>Accessoires du quotidien</h3><div class="price">3,90 €</div><p>Fiche fournisseur — informations à vérifier.</p><button onclick="details('Accessoires du quotidien','3,90 €')">Voir les détails</button></div></article>
+<article class="card" data-cat="Maison"><div class="thumb">🏠</div><div class="cardbody"><span class="category">MAISON</span><h3>Objets & décoration</h3><div class="price">3,90 €</div><p>Fiche fournisseur — informations à vérifier.</p><button onclick="details('Objets & décoration','3,90 €')">Voir les détails</button></div></article>
+<article class="card" data-cat="Accessoires"><div class="thumb">🎒</div><div class="cardbody"><span class="category">ACCESSOIRES</span><h3>Sacs & rangement</h3><div class="price">4,50 €</div><p>Fiche fournisseur — informations à vérifier.</p><button onclick="details('Sacs & rangement','4,50 €')">Voir les détails</button></div></article>
+<article class="card" data-cat="Vêtements"><div class="thumb">🧥</div><div class="cardbody"><span class="category">VÊTEMENTS</span><h3>Streetwear sélection</h3><div class="price">4,90 €</div><p>Fiche fournisseur — informations à vérifier.</p><button onclick="details('Streetwear sélection','4,90 €')">Voir les détails</button></div></article>
+</div></section>
+<section class="info" id="fonctionnement"><h2>Comment ça marche ?</h2><div class="steps"><div class="step"><b>01</b><h3>Explore</h3><p class="muted">Parcours les catégories du catalogue.</p></div><div class="step"><b>02</b><h3>Consulte</h3><p class="muted">Lis les informations disponibles sur chaque fiche.</p></div><div class="step"><b>03</b><h3>Accède</h3><p class="muted">Les commandes et l'envoi des liens ne sont pas encore activés.</p></div></div></section>
+</main>
+<footer><span>© 2026 NEXSUPPLY</span><span>Catalogue indépendant — vérifie toujours les vendeurs et la conformité des produits.</span></footer>
+<dialog id="modal"><h2 id="modalTitle"></h2><p id="modalPrice"></p><p class="muted">Cette fiche est une démonstration. Le paiement et la livraison automatique d'un lien ne sont pas encore disponibles.</p><button onclick="document.getElementById('modal').close()">Fermer</button></dialog>
+<script>
+function details(name,price){document.getElementById('modalTitle').textContent=name;document.getElementById('modalPrice').textContent='Prix indicatif : '+price;document.getElementById('modal').showModal()}
+document.querySelectorAll('.filters button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(card=>card.style.display=(btn.dataset.filter==='Tous'||card.dataset.cat===btn.dataset.filter)?'':'none')}))
+</script>
+</body></html>
