@@ -16,8 +16,18 @@ export default async function handler(req, res) {
   let suppliers = [];
   let name = '';
   if (typeof category === 'string' && Object.prototype.hasOwnProperty.call(CATALOG, category)) {
-    suppliers = CATALOG[category];
-    name = 'Catégorie ' + category;
+    if (category === 'Mystery Box') {
+      const choices = Object.entries(CATALOG)
+        .filter(([categoryName, items]) => categoryName !== 'Mystery Box' && Array.isArray(items))
+        .flatMap(([categoryName, items]) => items.map(item => ({ ...item, category: categoryName })));
+      if (!choices.length) return res.status(503).json({ error: 'Aucun fournisseur disponible pour la sélection aléatoire.' });
+      const chosen = choices[Math.floor(Math.random() * choices.length)];
+      suppliers = [{ name: chosen.name + ' (' + chosen.category + ')', url: chosen.url }];
+      name = 'Mystery Box — fournisseur sélectionné au hasard';
+    } else {
+      suppliers = CATALOG[category];
+      name = 'Catégorie ' + category;
+    }
   } else {
     let supplier;
     try { supplier = new URL(typeof supplierUrl === 'string' ? supplierUrl : ''); }
