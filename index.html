@@ -9,7 +9,7 @@
 :root{color-scheme:dark;--bg:#080b14;--panel:#101727;--panel2:#141e31;--muted:#9aa8bd;--text:#f4f7ff;--purple:#8b7cff;--cyan:#62d9e8;--line:#243149;--glow:rgba(112,97,255,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#20214a 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
 a{color:inherit}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(6%,calc((100% - 1180px)/2));border-bottom:1px solid #ffffff12;position:sticky;top:0;background:rgba(8,11,20,.82);backdrop-filter:blur(18px);z-index:10}
-.logo{font-size:21px;font-weight:900;letter-spacing:1.8px}.logo span{background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}nav{display:flex;align-items:center;gap:28px}nav a{color:#c4cde0;text-decoration:none;font-size:13px;font-weight:650;transition:color .2s}nav a:hover{color:white}
+.logo{font-size:21px;font-weight:900;letter-spacing:1.8px}.logo span{background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}nav{display:flex;align-items:center;gap:28px}nav a{color:#c4cde0;text-decoration:none;font-size:13px;font-weight:650;transition:color .2s}nav a:hover{color:white}.auth-actions{display:flex;align-items:center;gap:8px;margin-left:4px}.auth-actions button{border:1px solid #dfe4ee;background:#fff;color:#344057;border-radius:10px;padding:9px 13px;font:inherit;font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap;transition:all .2s}.auth-actions button:last-of-type{background:linear-gradient(110deg,#7463e6,#4c9eae);border-color:#7463e6;color:#fff}.auth-actions button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(104,91,205,.16)}#clerk-user-button{display:flex;align-items:center;min-height:38px}@media(max-width:640px){header{padding-left:4%;padding-right:4%;gap:12px}.logo{font-size:17px}nav{gap:10px}nav a{font-size:11px}.auth-actions{gap:5px;margin-left:0}.auth-actions button{padding:8px 9px;font-size:10px}}
 .hero{max-width:1180px;margin:auto;padding:100px 24px 88px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:55px;position:relative}.hero:before{content:"";position:absolute;width:420px;height:420px;right:4%;top:10%;background:var(--glow);filter:blur(85px);border-radius:50%;pointer-events:none}
 .hero-copy,.hero-panel{position:relative;z-index:1}.tag{display:inline-flex;align-items:center;gap:9px;color:#c9c4ff;border:1px solid #8277ff55;background:#8277ff12;border-radius:30px;padding:8px 13px;font-size:11px;font-weight:800;letter-spacing:1.1px}.tag:before{content:"";width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}
 h1{font-size:clamp(43px,6.4vw,76px);line-height:1.02;letter-spacing:-3px;max-width:720px;margin:25px 0 20px;font-weight:850}h1 span{background:linear-gradient(100deg,#a89aff 10%,#65dce8 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -75,7 +75,7 @@ footer{color:#788399;border-top-color:#e6e9f1}
 \n</style>
 </head>
 <body>
-<header><div class="logo">NEX<span>SUPPLY</span></div><nav><a href="#catalogue">Catalogue</a><a href="#fonctionnement">À propos</a></nav></header>
+<header><div class="logo">NEX<span>SUPPLY</span></div><nav><a href="#catalogue">Catalogue</a><a href="#fonctionnement">À propos</a><div class="auth-actions" id="auth-actions"><button type="button" id="clerk-sign-in">Se connecter</button><button type="button" id="clerk-sign-up">Créer un compte</button><div id="clerk-user-button" hidden></div></div></nav></header>
 <main>
 <div class="hero"><div class="hero-copy"><span class="tag">CATALOGUE INDÉPENDANT</span><h1>Les bons liens.<br><span>Au même endroit.</span></h1><p>Explore un catalogue organisé de liens fournisseurs. Recherche rapidement une catégorie, consulte les fiches externes et retrouve les informations essentielles au même endroit.</p><a class="btn" href="#catalogue">Découvrir le catalogue <span aria-hidden="true">→</span></a></div><aside class="hero-panel"><div class="panel-top"><span>NEXSUPPLY / CATALOGUE</span><span class="live-dot">● EN LIGNE</span></div><div class="hero-number">16 <span>liens référencés</span></div><p class="panel-caption">Une sélection organisée pour gagner du temps.</p><div class="mini-line"></div><div class="panel-points"><div class="panel-point"><span class="point-icon">⌕</span> Recherche par catégorie</div><div class="panel-point"><span class="point-icon">↗</span> Accès aux fiches externes</div><div class="panel-point"><span class="point-icon">✉</span> Liens fournisseurs regroupés par catégorie</div></div></aside></div>
 <section id="catalogue"><div class="section-head"><div><h2>Explorer le catalogue</h2><div class="muted">16 liens · 6 catégories · fiches fournisseurs externes</div></div><div class="result-count" id="result-count">16 résultats</div></div>
@@ -141,5 +141,42 @@ document.querySelectorAll('.category-buy').forEach(button=>button.addEventListen
 }));
 
 </script>
+
+<script defer crossorigin="anonymous" src="https://moved-shark-7517.clerk.accounts.dev/npm/@clerk/ui@1/dist/ui.browser.js" type="text/javascript"></script>
+<script defer crossorigin="anonymous" data-clerk-publishable-key="pk_test_bW92ZWQtc2hhcmstNzUxNy5jbGVyay5hY2NvdW50cy5kZXYk" src="https://moved-shark-7517.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js" type="text/javascript"></script>
+<script>
+window.addEventListener('load', async function () {
+  const signInButton = document.getElementById('clerk-sign-in');
+  const signUpButton = document.getElementById('clerk-sign-up');
+  const userButtonContainer = document.getElementById('clerk-user-button');
+  try {
+    await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+    let userButtonMounted = false;
+    function renderAuth({ user } = {}) {
+      const signedIn = Boolean(user || Clerk.user);
+      signInButton.hidden = signedIn;
+      signUpButton.hidden = signedIn;
+      userButtonContainer.hidden = !signedIn;
+      if (signedIn && !userButtonMounted) {
+        Clerk.mountUserButton(userButtonContainer);
+        userButtonMounted = true;
+      } else if (!signedIn && userButtonMounted) {
+        Clerk.unmountUserButton(userButtonContainer);
+        userButtonMounted = false;
+      }
+    }
+    signInButton.addEventListener('click', () => Clerk.openSignIn());
+    signUpButton.addEventListener('click', () => Clerk.openSignUp());
+    Clerk.addListener(renderAuth);
+    renderAuth({ user: Clerk.user });
+  } catch (error) {
+    signInButton.textContent = 'Connexion indisponible';
+    signInButton.disabled = true;
+    signUpButton.hidden = true;
+    console.error('Clerk initialization failed:', error);
+  }
+});
+</script>
+
 </body>
 </html>
