@@ -140,6 +140,17 @@ footer{padding-top:30px;padding-bottom:30px}
 @media(max-width:650px){.feature-strip{grid-template-columns:1fr}.faq-grid{grid-template-columns:1fr}.product-actions{grid-template-columns:1fr 1fr}.catalog-extra select{flex:1}}
 @media(prefers-reduced-motion:reduce){.feature-tile:hover{transform:none}}
 
+
+/* Vue dédiée aux articles favoris */
+#favorites-view{display:none;margin:20px 0 30px;padding:22px;border:1px solid #e4e8f1;border-radius:20px;background:#fbfcff}
+#favorites-view.is-open{display:block}
+.favorites-view-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.favorites-view-head h3{margin:0;color:#202a3e;font-size:20px}
+#favorites-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+#favorites-items .card{display:block!important}
+.favorites-empty{padding:24px;text-align:center;border:1px dashed #d8deea;border-radius:14px;color:#68738a;font-size:13px;background:#fff}
+#favorites-view .favorites-back{border:1px solid #dfe4ee;background:#fff;color:#344057;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -151,6 +162,7 @@ footer{padding-top:30px;padding-bottom:30px}
 <div class="filters"><button class="active" data-filter="Tous">Tout</button><button data-filter="Pulls">Pulls</button><button data-filter="Doudounes">Doudounes</button><button data-filter="T-shirts">T-shirts</button><button data-filter="Bracelets">Bracelets</button><button data-filter="Portefeuilles">Portefeuilles</button><button data-filter="Chaussures">Chaussures</button><button data-filter="Mystery Box">Mystery Box</button></div>
 <div class="feature-strip" aria-label="Catégories à découvrir"><a class="feature-tile" href="#catalogue" data-jump-category="Mystery Box"><strong>🎁 Mystery Box</strong><span>Découvrir la catégorie mystère</span></a><a class="feature-tile" href="#catalogue" data-jump-category="Chaussures"><strong>👟 Chaussures</strong><span>Explorer les liens référencés</span></a><a class="feature-tile" href="#catalogue" data-jump-category="Doudounes"><strong>🧥 Doudounes</strong><span>Voir la sélection du catalogue</span></a></div>
 <div class="catalog-extra" aria-label="Options du catalogue"><select id="catalog-sort" aria-label="Trier les catégories"><option value="default">Ordre du catalogue</option><option value="az">Catégorie A à Z</option><option value="za">Catégorie Z à A</option></select><button type="button" id="favorites-filter" aria-pressed="false">♡ Mes favoris</button><span class="extra-count" id="favorites-count">0 favori</span></div>
+<section id="favorites-view" aria-label="Mes articles favoris"><div class="favorites-view-head"><div><h3>♡ Mes articles favoris</h3><p class="muted">Retrouve ici les catégories que tu as enregistrées.</p></div><button type="button" class="favorites-back" id="favorites-back">← Retour au catalogue</button></div><div id="favorites-items"></div></section>
 <div class="member-panel" id="member-panel"><div><strong>Ton espace NEXSUPPLY</strong><span>Connecte-toi pour retrouver ton compte. Tes favoris sont conservés sur cet appareil.</span></div><button class="details-toggle" id="member-login" type="button">Ouvrir mon compte</button></div>
 <div id="simulation-status" role="status" aria-live="polite"></div><div id="products" class="category-groups"><section class="category-group" data-group="Pulls"><div class="category-heading"><div><span class="category-kicker">CATÉGORIE</span><h3>Pulls</h3></div><div><div><span class="group-count">2 fournisseurs</span> </div> </div></div><div class="grid"><article class="card" data-cat="Pulls"><div class="thumb"><img src="https://images.unsplash.com/photo-1540285599115-11dfcdd9636f?auto=format&fit=crop&w=900&q=85" alt="Pull" loading="lazy"></div><div class="cardbody"><span class="category">PULLS</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p></div></article>
 <article class="card" data-cat="Pulls"><div class="thumb"><img src="https://images.unsplash.com/photo-1540285599115-11dfcdd9636f?auto=format&fit=crop&w=900&q=85" alt="Pull" loading="lazy"></div><div class="cardbody"><span class="category">PULLS</span><h3>Fournisseur 2</h3><p>Consulter la fiche externe du fournisseur.</p></div></article></div></section><section class="category-group" data-group="Doudounes"><div class="category-heading"><div><span class="category-kicker">CATÉGORIE</span><h3>Doudounes</h3></div><div><div><div><div><span class="group-count">3 fournisseurs</span> </div> </div> </div> </div></div><div class="grid"><article class="card" data-cat="Doudounes"><div class="thumb"><img src="https://images.unsplash.com/photo-1769689387719-f11faac08cbe?auto=format&fit=crop&w=1200&q=85" alt="Veste" loading="lazy"></div><div class="cardbody"><span class="category">DOUDOUNES</span><h3>Fournisseur 1</h3><p>Consulter la fiche externe du fournisseur.</p></div></article>
@@ -232,9 +244,38 @@ document.querySelectorAll('.category-buy').forEach(button=>button.addEventListen
  };
  const dlg=document.createElement('dialog');dlg.id='product-detail-dialog';dlg.innerHTML='<div class="detail-inner"><div class="detail-top"><span class="category">FICHE CATÉGORIE</span><button class="detail-close" type="button" aria-label="Fermer">×</button></div><h2></h2><p></p><div class="detail-note">NEXSUPPLY est un catalogue indépendant : aucune garantie d’authenticité, de qualité, de disponibilité ou de conformité n’est fournie pour les offres de tiers.</div><button class="category-buy" type="button">Retour au catalogue</button></div>';document.body.appendChild(dlg);
  const close=()=>dlg.close();dlg.querySelector('.detail-close').addEventListener('click',close);dlg.querySelector('.category-buy').addEventListener('click',close);dlg.addEventListener('click',e=>{if(e.target===dlg)close();});
+ const favoritesView=document.getElementById('favorites-view'),favoritesItems=document.getElementById('favorites-items'),catalogue=document.getElementById('products');
+ let favoritesOpen=false;
+ function openFavorites(open){
+  favoritesOpen=open;favoritesView.classList.toggle('is-open',open);
+  catalogue.style.display=open?'none':'';
+  document.querySelector('.filters').style.display=open?'none':'';
+  document.querySelector('.catalog-extra').style.display=open?'none':'';
+  document.querySelector('.section-head').style.display=open?'none':'';
+  favFilter.setAttribute('aria-pressed',String(open));
+  favFilter.textContent=open?'← Retour au catalogue':'♡ Voir mes favoris';
+  if(open)renderFavorites();
+ }
+ function renderFavorites(){
+  favoritesItems.replaceChildren();
+  const saved=[...document.querySelectorAll('.category-product')].filter(card=>favorites.includes(card.dataset.cat));
+  if(!saved.length){const empty=document.createElement('div');empty.className='favorites-empty';empty.textContent='Tu n’as pas encore ajouté de catégorie à tes favoris. Appuie sur ♡ Favori dans le catalogue pour en enregistrer.';favoritesItems.appendChild(empty);return;}
+  saved.forEach(original=>{
+   const card=original.cloneNode(true);card.style.display='';card.querySelectorAll('button').forEach(btn=>btn.disabled=false);
+   const fav=card.querySelector('.favorite-toggle');if(fav){fav.textContent='♥ Retirer';fav.setAttribute('aria-pressed','true');fav.addEventListener('click',()=>{favorites=favorites.filter(x=>x!==original.dataset.cat);save();refresh();});}
+   const details=card.querySelector('.details-toggle');if(details)details.addEventListener('click',()=>{dlg.querySelector('h2').textContent=original.dataset.cat;dlg.querySelector('.detail-inner>p').textContent=detailCopy[original.dataset.cat]||'Consulte les informations disponibles auprès du vendeur.';dlg.showModal();});
+   const buy=card.querySelector('.category-buy');if(buy)buy.addEventListener('click',()=>original.querySelector('.category-buy')?.click());
+   favoritesItems.appendChild(card);
+  });
+ }
  function refresh(){
   favCount.textContent=favorites.length+' favori'+(favorites.length>1?'s':'');
   document.querySelectorAll('.category-product').forEach(card=>{
+   const cat=card.dataset.cat,btn=card.querySelector('.favorite-toggle');if(btn){const on=favorites.includes(cat);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'♥ Enregistré':'♡ Favori';}
+  });
+  if(favoritesOpen)renderFavorites();
+ }
+ document.querySelectorAll('.category-product').forEach(card=>{
    const cat=card.dataset.cat, actions=card.querySelector('.product-actions');
    const btn=actions&&actions.querySelector('.favorite-toggle');if(btn){const on=favorites.includes(cat);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'♥ Enregistré':'♡ Favori';}
    const group=card.closest('.category-group');const shown=(!favFilter||favFilter.getAttribute('aria-pressed')!=='true'||favorites.includes(cat));
@@ -248,7 +289,7 @@ document.querySelectorAll('.category-buy').forEach(button=>button.addEventListen
   const detail=document.createElement('button');detail.type='button';detail.className='details-toggle';detail.textContent='Voir la fiche';detail.addEventListener('click',()=>{dlg.querySelector('h2').textContent=cat;dlg.querySelector('.detail-inner>p').textContent=detailCopy[cat]||'Consulte les informations disponibles auprès du vendeur.';dlg.showModal();});
   actions.append(fav,detail);body.insertBefore(actions,buy); 
  });
- if(favFilter)favFilter.addEventListener('click',()=>{const on=favFilter.getAttribute('aria-pressed')!=='true';favFilter.setAttribute('aria-pressed',String(on));favFilter.textContent=on?'♥ Favoris affichés':'♡ Mes favoris';document.querySelectorAll('.category-product').forEach(card=>{const group=card.closest('.category-group');if(group){const allowed=!on||favorites.includes(card.dataset.cat);group.style.display=allowed?'':'none';}});});
+ if(favFilter)favFilter.addEventListener('click',()=>openFavorites(!favoritesOpen));const back=document.getElementById('favorites-back');if(back)back.addEventListener('click',()=>openFavorites(false));
  if(sort)sort.addEventListener('change',()=>{const sorted=[...groups];if(sort.value==='az')sorted.sort((a,b)=>a.dataset.group.localeCompare(b.dataset.group,'fr'));if(sort.value==='za')sorted.sort((a,b)=>b.dataset.group.localeCompare(a.dataset.group,'fr'));const root=document.getElementById('products');sorted.forEach(g=>root.appendChild(g));});
  document.querySelectorAll('[data-jump-category]').forEach(tile=>tile.addEventListener('click',()=>{const cat=tile.dataset.jumpCategory;const btn=document.querySelector('.filters button[data-filter="'+cat+'"]');if(btn)btn.click();}));
  const login=document.getElementById('member-login');if(login)login.addEventListener('click',()=>{if(window.Clerk&&Clerk.openSignIn)Clerk.openSignIn();else{document.getElementById('clerk-sign-in')?.click();}});
