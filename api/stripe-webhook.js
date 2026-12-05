@@ -44,15 +44,16 @@ export default async function handler(req,res) {
   let suppliers=[];
   if (category) {
     if (!Object.prototype.hasOwnProperty.call(CATALOG, category)) return res.status(400).send('Unknown category');
-    try { suppliers=JSON.parse(session.metadata?.supplier_links || '[]'); } catch { return res.status(400).send('Invalid supplier list'); }
     if (category === 'Mystery Box') {
+      try { suppliers=JSON.parse(session.metadata?.supplier_links || '[]'); } catch { return res.status(400).send('Invalid supplier list'); }
       const allowed = Object.entries(CATALOG)
         .filter(([categoryName, items]) => categoryName !== 'Mystery Box' && Array.isArray(items))
         .flatMap(([categoryName, items]) => items.map(item => ({ name: item.name + ' (' + categoryName + ')', url: item.url })));
       if (!Array.isArray(suppliers) || suppliers.length !== 1 || !allowed.some(item => item.url === suppliers[0]?.url && item.name === suppliers[0]?.name)) return res.status(400).send('Mystery Box supplier mismatch');
     } else {
-      const expected=CATALOG[category];
-      if (!Array.isArray(suppliers) || suppliers.length!==expected.length || suppliers.some((item,i)=>item?.url!==expected[i].url || item?.name!==expected[i].name)) return res.status(400).send('Supplier list mismatch');
+      // The category is resolved from the server-side catalogue. Avoid putting
+      // the full list of supplier URLs in Stripe metadata (each value is limited to 500 chars).
+      suppliers = CATALOG[category];
     }
   } else {
     const rawUrl=session.metadata?.supplier_url;
