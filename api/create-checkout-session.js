@@ -41,6 +41,8 @@ export default async function handler(req, res) {
   params.set('line_items[0][price_data][unit_amount]', String(product.amount));
   params.set('line_items[0][price_data][product_data][name]', product.name);
   params.set('line_items[0][quantity]', '1');
+  params.set('customer_creation', 'always');
+  params.set('metadata[item]', item);
   params.set('success_url', allowedOrigin + '/?paiement=succes');
   params.set('cancel_url', allowedOrigin + '/?paiement=annule');
 
