@@ -129,6 +129,14 @@ footer{padding-top:30px;padding-bottom:30px}
 .my-space-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid #e7eaf1;border-radius:12px;color:#27334b}
 .my-space-item button{border:0;background:#f0efff;color:#5d4ac4;border-radius:8px;padding:8px 10px;font-weight:750;cursor:pointer}
 .my-space-empty{padding:24px;text-align:center;border:1px dashed #d9deea;border-radius:12px;color:#718096}
+.cart-summary{display:grid;gap:10px;margin-top:16px;padding:15px;border:1px solid #e3e7f0;border-radius:14px;background:#f8f9fd;color:#344057}
+.cart-summary[hidden]{display:none}
+.cart-summary>div{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.cart-summary .cart-total{padding-top:10px;border-top:1px solid #e1e5ef;font-size:16px;color:#1c2740}
+.cart-summary p{margin:0;color:#6b7790;font-size:11px;line-height:1.5}
+#cart-checkout{width:100%;border:0;border-radius:11px;padding:13px;background:linear-gradient(110deg,#7463e6,#4c9eae);color:#fff;font:inherit;font-weight:850;cursor:pointer}
+#cart-checkout:disabled{opacity:.6;cursor:wait}
+
 .product-actions{display:flex;gap:8px;margin-top:12px}
 .product-actions button{flex:1;border:1px solid #e1e5ef;background:#fff;color:#45516a;border-radius:9px;padding:9px 7px;font-size:12px;font-weight:800;cursor:pointer}
 .product-actions button.in-list{background:#f0efff;color:#5d4ac4;border-color:#d8d1ff}
@@ -270,7 +278,7 @@ footer{color:#887969;border-top-color:#e0d5c7}
 </head>
 <body>
 <header><div class="logo">NEX<span>SUPPLY</span></div><nav><a href="#catalogue">Catalogue</a><a href="#fonctionnement">À propos</a><a class="discord-nav" href="https://discord.gg/G9uT4vECC" target="_blank" rel="noopener noreferrer">Discord ↗</a><button type="button" id="my-space-button">♡ Panier & favoris <span id="my-space-count">0</span></button><div class="auth-actions" id="auth-actions"><button type="button" id="clerk-sign-in">Se connecter</button><button type="button" id="clerk-sign-up">Créer un compte</button><div id="clerk-user-button" hidden></div></div></nav></header>
-<div id="my-space-panel" aria-hidden="true"><div class="my-space-card" role="dialog" aria-modal="true" aria-labelledby="my-space-title"><div class="my-space-head"><h2 id="my-space-title">Mon espace</h2><button type="button" id="my-space-close" aria-label="Fermer">×</button></div><div class="my-space-tabs"><button type="button" class="active" data-space-tab="cart">🛒 Mon panier</button><button type="button" data-space-tab="favorites">♡ Mes favoris</button></div><div id="my-space-list" class="my-space-list"></div></div></div>
+<div id="my-space-panel" aria-hidden="true"><div class="my-space-card" role="dialog" aria-modal="true" aria-labelledby="my-space-title"><div class="my-space-head"><h2 id="my-space-title">Mon espace</h2><button type="button" id="my-space-close" aria-label="Fermer">×</button></div><div class="my-space-tabs"><button type="button" class="active" data-space-tab="cart">🛒 Mon panier</button><button type="button" data-space-tab="favorites">♡ Mes favoris</button></div><div id="my-space-list" class="my-space-list"></div><div id="cart-summary" class="cart-summary" hidden><div><span id="cart-count-label">Articles</span><strong id="cart-subtotal">0,00 €</strong></div><div><span id="cart-discount-label">Réduction</span><strong id="cart-discount">0,00 €</strong></div><div class="cart-total"><span>Total à payer</span><strong id="cart-total">0,00 €</strong></div><p id="cart-discount-hint">Ajoute plusieurs catégories pour débloquer une remise.</p><button type="button" id="cart-checkout">Commander le panier</button></div></div></div>
 <main>
 <div class="hero"><div class="hero-copy"><span class="tag">CATALOGUE INDÉPENDANT</span><h1>Les bons liens.<br><span>Au même endroit.</span></h1><p>Explore un catalogue organisé de liens fournisseurs. Recherche rapidement une catégorie, consulte les fiches externes et retrouve les informations essentielles au même endroit.</p><a class="btn" href="#catalogue">Découvrir le catalogue <span aria-hidden="true">→</span></a></div><aside class="hero-panel"><div class="panel-top"><span>NEXSUPPLY / CATALOGUE</span><span class="live-dot">● EN LIGNE</span></div><div class="hero-number">33 <span>liens référencés</span></div><p class="panel-caption">Une sélection organisée pour gagner du temps.</p><div class="mini-line"></div><div class="panel-points"><div class="panel-point"><span class="point-icon">⌕</span> Recherche par catégorie</div><div class="panel-point"><span class="point-icon">↗</span> Accès aux fiches externes</div><div class="panel-point"><span class="point-icon">✉</span> Liens fournisseurs regroupés par catégorie</div></div></aside></div>
 <section id="catalogue"><div class="section-head"><div><h2>Explorer le catalogue</h2><div class="muted">17 liens · 7 catégories · fiches fournisseurs externes</div></div><div class="result-count" id="result-count">16 résultats</div></div>
@@ -339,14 +347,23 @@ document.querySelectorAll('.category-group').forEach(group=>{
   tabs.forEach(t=>t.classList.toggle('active',t.dataset.spaceTab===active));
   list.replaceChildren();
   const values=active==='cart'?cart:favorites;
-  if(!values.length){const empty=document.createElement('div');empty.className='my-space-empty';empty.textContent=active==='cart'?'Ton panier est vide. Ajoute une catégorie depuis le catalogue.':'Aucun favori pour le moment. Enregistre une catégorie avec ♡ Favori.';list.appendChild(empty);return;}
-  values.forEach(cat=>{
+  if(!values.length){const empty=document.createElement('div');empty.className='my-space-empty';empty.textContent=active==='cart'?'Ton panier est vide. Ajoute plusieurs catégories pour profiter des remises.':'Aucun favori pour le moment. Enregistre une catégorie avec ♡ Favori.';list.appendChild(empty);}
+  else values.forEach(cat=>{
    const row=document.createElement('div');row.className='my-space-item';
    const name=document.createElement('strong');name.textContent=label(cat);
    const remove=document.createElement('button');remove.type='button';remove.textContent='Retirer';
    remove.addEventListener('click',()=>{if(active==='cart')cart=cart.filter(x=>x!==cat);else favorites=favorites.filter(x=>x!==cat);save();});
    row.append(name,remove);list.appendChild(row);
   });
+  const n=cart.length,rate=n>=5?15:n===4?10:n===3?5:n===2?2:0,subtotal=n*499,discount=Math.round(subtotal*rate/100),total=subtotal-discount;
+  const summary=document.getElementById('cart-summary');
+  summary.hidden=active!=='cart'||n===0;
+  document.getElementById('cart-count-label').textContent=n+' article'+(n>1?'s':'');
+  document.getElementById('cart-subtotal').textContent=(subtotal/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+  document.getElementById('cart-discount-label').textContent='Réduction'+(rate?' ('+rate+' %)':'');
+  document.getElementById('cart-discount').textContent='−'+(discount/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+  document.getElementById('cart-total').textContent=(total/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+  document.getElementById('cart-discount-hint').textContent=n<2?'Ajoute encore '+(2-n)+' article'+(2-n>1?'s':'')+' pour obtenir 2 % de remise.':n===2?'Remise de 2 % appliquée.':n===3?'Remise de 5 % appliquée.':n===4?'Remise de 10 % appliquée.':'Remise maximale de 15 % appliquée.';
  }
  function show(){panel.classList.add('open');panel.setAttribute('aria-hidden','false');render();}
  function hide(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');}
@@ -369,16 +386,18 @@ const statusBox=document.getElementById('simulation-status');
 const params=new URLSearchParams(location.search);
 if(params.get('checkout')==='success'){statusBox.style.display='block';statusBox.textContent='Simulation terminée. Le lien fournisseur sera envoyé par e-mail après confirmation. Aucun paiement réel n’a été encaissé.';}
 if(params.get('checkout')==='cancel'){statusBox.style.display='block';statusBox.textContent='Opération annulée. Aucun paiement n’a été effectué.';}
-document.querySelectorAll('.category-buy').forEach(button=>button.addEventListener('click',async()=>{
- const category=button.dataset.category;
- button.disabled=true;button.textContent='Préparation de la simulation…';
- statusBox.style.display='block';statusBox.textContent='Préparation de votre accès à 4,99 €…';
+async function startCheckout(categories,button){
+ if(!Array.isArray(categories)||!categories.length)return;
+ if(button){button.disabled=true;button.textContent='Préparation…';}
+ statusBox.style.display='block';statusBox.textContent='Préparation de votre commande…';
  try{
-  const response=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({category})});
-  const result=await response.json();if(!response.ok||!result.url)throw new Error(result.error||'Impossible de lancer Stripe.');
+  const response=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({categories})});
+  const result=await response.json();if(!response.ok||!result.url)throw new Error(result.error||'Impossible de préparer la commande.');
   location.href=result.url;
- }catch(error){statusBox.textContent=error.message||'Une erreur est survenue.';button.disabled=false;button.textContent='Réessayer la simulation';}
-}));
+ }catch(error){statusBox.textContent=error.message||'Une erreur est survenue.';if(button){button.disabled=false;button.textContent='Réessayer';}}
+}
+document.querySelectorAll('.category-buy').forEach(button=>button.addEventListener('click',()=>startCheckout([button.dataset.category],button)));
+document.getElementById('cart-checkout').addEventListener('click',()=>{let selected=[];try{selected=JSON.parse(localStorage.getItem('nexsupply-cart-v1')||'[]')}catch{}startCheckout(selected,document.getElementById('cart-checkout'));});
 
 </script>
 
