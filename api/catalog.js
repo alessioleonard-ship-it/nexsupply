@@ -26,5 +26,6 @@ export const CATALOG = {
     { name: "Fournisseur 1", url: "https://shop333321600.v.weidian.com/item.html?itemID=7460197935" },
     { name: "Fournisseur 2", url: "https://shop333321600.v.weidian.com/item.html?itemID=7508631816" },
     { name: "Fournisseur 3", url: "https://shop333321600.v.weidian.com/item.html?itemID=7468779428&spider_token=66eb" }
-  ]
+  ],
+  "Mystery Box": []
 };
