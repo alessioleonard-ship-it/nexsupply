@@ -28,6 +28,43 @@ footer{padding:28px max(6%,calc((100% - 1180px)/2));color:#8290a6;font-size:11px
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:72px;gap:35px}.hero-panel{max-width:520px}h1{letter-spacing:-2px}.steps{grid-template-columns:1fr}.hero-number{font-size:46px}}
 @media(max-width:520px){.thumb{aspect-ratio:4/3;height:auto}nav{gap:14px}nav a{font-size:11px}.logo{font-size:18px}.hero{padding:58px 20px 55px}section,.info-inner{padding:52px 20px}h2{font-size:27px}.grid{grid-template-columns:1fr 1fr;gap:11px}.thumb{height:135px}.cardbody{padding:13px}.card h3{font-size:15px}.card p{font-size:11px}.card button{font-size:11px;padding:10px}.hero-panel{padding:20px}}
 @media(max-width:360px){.grid{grid-template-columns:1fr}}
+
+/* Thème clair et animations décoratives */
+:root{color-scheme:light;--bg:#f7f8fc;--panel:#fff;--panel2:#fff;--muted:#68738a;--text:#172033;--line:#e4e8f1;--glow:rgba(125,105,255,.16)}
+html,body{background:#f8f9fd;color:#172033}
+body{position:relative;background:linear-gradient(180deg,#fff 0%,#f7f8fc 55%,#fff 100%);isolation:isolate}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.55}
+body:before{width:440px;height:440px;top:8%;left:-170px;background:radial-gradient(circle,rgba(139,124,255,.19),rgba(139,124,255,0) 70%);animation:driftOne 18s ease-in-out infinite alternate}
+body:after{width:520px;height:520px;right:-190px;bottom:2%;background:radial-gradient(circle,rgba(98,217,232,.2),rgba(98,217,232,0) 70%);animation:driftTwo 22s ease-in-out infinite alternate}
+@keyframes driftOne{from{transform:translate3d(0,-25px,0) scale(.9)}to{transform:translate3d(100px,110px,0) scale(1.16)}}
+@keyframes driftTwo{from{transform:translate3d(0,30px,0) scale(1)}to{transform:translate3d(-110px,-100px,0) scale(1.18)}}
+header{background:rgba(255,255,255,.82);border-bottom:1px solid #e8ebf3;box-shadow:0 5px 25px rgba(30,40,70,.04)}
+nav a{color:#536078}nav a:hover{color:#6552c5}
+.logo span{background:linear-gradient(90deg,#7665e8,#26a9bd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:#6552c5;border-color:#887aff55;background:#887aff12}.tag:before{background:#20b7c8;box-shadow:0 0 12px #20b7c8}
+h1 span{background:linear-gradient(100deg,#7665e8 10%,#20aabb 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.muted,.panel-caption{color:#68738a}
+.hero-panel{background:rgba(255,255,255,.88);border:1px solid #e5e8f1;box-shadow:0 22px 65px rgba(45,55,90,.09)}
+.panel-top{color:#65718a}.live-dot{color:#168b79}.hero-number{color:#172033}.mini-line{background:#e8ebf2}.panel-point{color:#344057}.point-icon{background:#eeeaff;color:#6b5bd1}
+.search-wrap input{background:#fff;border-color:#dfe4ee;color:#172033;box-shadow:0 4px 16px rgba(35,45,75,.035)}
+.search-wrap input::placeholder{color:#929bad}.search-wrap:before{color:#7d8799}
+.filters button{background:#fff;color:#566178;border-color:#e0e5ef}.filters button:hover{border-color:#9b8ff0;color:#5748bb}.filters button.active{background:#eeeaff;border-color:#a99df5;color:#5d4bc4}
+.category-heading{border-bottom-color:#e5e8f0}.category-heading h3{color:#1b263b}.category-kicker{color:#7464dc}.group-count{color:#68738a;background:#fff;border-color:#e3e7ef}
+.card{background:#fff;border-color:#e6e9f1;box-shadow:0 8px 26px rgba(35,45,75,.055)}
+.card:hover{border-color:#b9b0f5;box-shadow:0 18px 38px rgba(57,53,110,.12)}
+.thumb{background:radial-gradient(circle at 50% 40%,#fff 0,#f0f1fb 62%,#e9f4f6 100%)}
+.brand-logo{color:#26304a;text-shadow:none}
+.card .category{color:#7665d9}.card h3{color:#202a3e}.card p{color:#68738a}
+.card button,.category-buy{background:linear-gradient(110deg,#7463e6,#4c9eae);border-color:#7463e6;color:#fff;box-shadow:0 7px 17px rgba(104,91,205,.16)}
+.card button:hover,.category-buy:hover{filter:brightness(1.04);box-shadow:0 10px 22px rgba(104,91,205,.22)}
+#simulation-status{border-color:#d9d2ff;background:#f2efff;color:#493b9c}
+.info-wrap{background:rgba(245,247,252,.9);border-top:1px solid #e8ebf2;border-bottom:1px solid #e8ebf2}
+.step{background:#fff;border-color:#e5e9f1;box-shadow:0 8px 24px rgba(35,45,75,.045)}
+.step b{background:#eeeaff;color:#6858cf}.step h3{color:#202a3e}
+.notice{border-color:#ead9a9;background:#fffaf0;color:#74664a}
+footer{color:#788399;border-top-color:#e6e9f1}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
