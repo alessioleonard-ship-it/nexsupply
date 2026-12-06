@@ -62,9 +62,7 @@ Règles :
       },
       body: JSON.stringify({
         model: 'grok-4.7',
-        messages: [{ role: 'system', content: systemPrompt }, ...messages],
-        max_completion_tokens: 350,
-        temperature: 0.4
+        messages: [{ role: 'system', content: systemPrompt }, ...messages]
       })
     });
 
@@ -80,7 +78,7 @@ Règles :
         message: typeof apiError.message === 'string' ? apiError.message.slice(0, 500) :
           typeof apiError.detail === 'string' ? apiError.detail.slice(0, 500) :
           typeof apiError.error === 'string' ? apiError.error.slice(0, 500) :
-          (!data && responseText ? responseText.slice(0, 500) : null)
+          (data ? JSON.stringify(data).slice(0, 500) : responseText.slice(0, 500))
       });
       return res.status(502).json({ error: 'L’assistant rencontre un problème technique. Réessaie un peu plus tard.' });
     }
