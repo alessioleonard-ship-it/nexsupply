@@ -68,14 +68,19 @@ Règles :
       })
     });
 
-    const data = await response.json().catch(() => null);
+    const responseText = await response.text();
+    let data = null;
+    try { data = responseText ? JSON.parse(responseText) : null; } catch { data = null; }
     if (!response.ok) {
-      const apiError = data?.error || {};
+      const apiError = data?.error || data || {};
       console.error('[NEXSUPPLY_CHAT] xAI request failed', {
         status: response.status,
         code: apiError.code || null,
         type: apiError.type || null,
-        message: typeof apiError.message === 'string' ? apiError.message.slice(0, 500) : null
+        message: typeof apiError.message === 'string' ? apiError.message.slice(0, 500) :
+          typeof apiError.detail === 'string' ? apiError.detail.slice(0, 500) :
+          typeof apiError.error === 'string' ? apiError.error.slice(0, 500) :
+          (!data && responseText ? responseText.slice(0, 500) : null)
       });
       return res.status(502).json({ error: 'L’assistant rencontre un problème technique. Réessaie un peu plus tard.' });
     }
