@@ -10,6 +10,7 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.XAI_API_KEY;
   if (!apiKey) {
+    console.error('[NEXSUPPLY_CHAT] XAI_API_KEY is missing in this deployment');
     return res.status(503).json({ error: 'L’assistant IA n’est pas encore configuré. Réessaie plus tard.' });
   }
 
@@ -66,14 +67,30 @@ Règles :
         temperature: 0.4
       })
     });
-    const data = await response.json();
+
+    const data = await response.json().catch(() => null);
     if (!response.ok) {
+      const apiError = data?.error || {};
+      console.error('[NEXSUPPLY_CHAT] xAI request failed', {
+        status: response.status,
+        code: apiError.code || null,
+        type: apiError.type || null,
+        message: typeof apiError.message === 'string' ? apiError.message.slice(0, 500) : null
+      });
       return res.status(502).json({ error: 'L’assistant rencontre un problème technique. Réessaie un peu plus tard.' });
     }
-    const reply = data.choices?.[0]?.message?.content?.trim();
-    if (!reply) return res.status(502).json({ error: 'Je n’ai pas réussi à formuler une réponse. Réessaie.' });
+
+    const reply = data?.choices?.[0]?.message?.content?.trim();
+    if (!reply) {
+      console.error('[NEXSUPPLY_CHAT] xAI returned no message content');
+      return res.status(502).json({ error: 'Je n’ai pas réussi à formuler une réponse. Réessaie.' });
+    }
     return res.status(200).json({ reply });
-  } catch {
+  } catch (error) {
+    console.error('[NEXSUPPLY_CHAT] request exception', {
+      name: error?.name || 'Error',
+      message: typeof error?.message === 'string' ? error.message.slice(0, 300) : 'Unknown error'
+    });
     return res.status(502).json({ error: 'Impossible de joindre l’assistant pour le moment.' });
   }
 }
