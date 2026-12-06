@@ -584,6 +584,7 @@ document.getElementById('cart-checkout').addEventListener('click',()=>{let selec
 </script>
 
 <script>
+/* Authentification Clerk : le SDK standard gère lui-même l'interface et les boutons OAuth activés dans le Dashboard. */
 (async function initNexSupplyAuth() {
   const signInButton = document.getElementById('clerk-sign-in');
   const signUpButton = document.getElementById('clerk-sign-up');
@@ -591,34 +592,27 @@ document.getElementById('cart-checkout').addEventListener('click',()=>{let selec
   const publishableKey = 'pk_test_bW92ZWQtc2hhcmstNzUxNy5jbGVyay5hY2NvdW50cy5kZXYk';
   const frontendApi = 'moved-shark-7517.clerk.accounts.dev';
 
-  function loadClerkScript(src, attributes = {}) {
+  function loadClerk() {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = src;
+      script.src = 'https://' + frontendApi + '/npm/@clerk/clerk-js@6/dist/clerk.browser.js';
       script.async = true;
       script.crossOrigin = 'anonymous';
-      Object.entries(attributes).forEach(([name, value]) => script.setAttribute(name, value));
+      script.setAttribute('data-clerk-publishable-key', publishableKey);
       script.onload = resolve;
-      script.onerror = () => reject(new Error('Impossible de charger le script Clerk : ' + src));
+      script.onerror = () => reject(new Error('Le SDK Clerk ne répond pas.'));
       document.head.appendChild(script);
     });
   }
 
   try {
-    // Charge explicitement l'interface avant le SDK pour éviter toute course entre les deux scripts.
-    await loadClerkScript('https://' + frontendApi + '/npm/@clerk/ui@1/dist/ui.browser.js');
-    await loadClerkScript('https://' + frontendApi + '/npm/@clerk/clerk-js@6/dist/clerk.browser.js', {
-      'data-clerk-publishable-key': publishableKey
-    });
+    await loadClerk();
+    if (!window.Clerk) throw new Error('Le SDK Clerk est introuvable.');
+    await window.Clerk.load();
 
-    if (!window.Clerk) throw new Error('Le SDK Clerk ne s’est pas initialisé.');
-    if (!window.__internal_ClerkUICtor) throw new Error('L’interface Clerk ne s’est pas chargée.');
-
-    await window.Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
     let userButtonMounted = false;
-
-    function renderAuth({ user } = {}) {
-      const signedIn = Boolean(user || window.Clerk.user);
+    function renderAuth() {
+      const signedIn = Boolean(window.Clerk.user);
       signInButton.hidden = signedIn;
       signUpButton.hidden = signedIn;
       userButtonContainer.hidden = !signedIn;
@@ -631,18 +625,22 @@ document.getElementById('cart-checkout').addEventListener('click',()=>{let selec
       }
     }
 
+    signInButton.disabled = false;
+    signUpButton.disabled = false;
     signInButton.addEventListener('click', () => window.Clerk.openSignIn());
     signUpButton.addEventListener('click', () => window.Clerk.openSignUp());
     window.Clerk.addListener(renderAuth);
-    renderAuth({ user: window.Clerk.user });
+    renderAuth();
   } catch (error) {
-    signInButton.textContent = 'Connexion indisponible';
-    signInButton.disabled = true;
-    signUpButton.hidden = true;
-    console.error('[NEXSUPPLY_AUTH] Initialisation Clerk impossible :', error);
+    console.error('[NEXSUPPLY_AUTH] Erreur Clerk :', error);
+    signInButton.disabled = false;
+    signUpButton.disabled = false;
+    signInButton.textContent = 'Réessayer connexion';
+    signInButton.addEventListener('click', () => location.reload());
+    signUpButton.addEventListener('click', () => location.reload());
   }
 })();
-</script>
+</script>>
 
 
 <script>
