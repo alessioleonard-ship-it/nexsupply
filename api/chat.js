@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   const ip = (req.headers['x-forwarded-for'] || 'unknown').toString().split(',')[0].trim();
   const now = Date.now();
   const previous = recentRequests.get(ip) || 0;
-  if (now - previous < 2500) {
+  if (now - previous < 1000) {
     return res.status(429).json({ error: 'Attends quelques secondes avant de poser une autre question.' });
   }
   recentRequests.set(ip, now);
@@ -58,10 +58,9 @@ Règles :
 
   try {
     let lastFailure = null;
-    const models = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+    const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 
     for (const model of models) {
-      for (let attempt = 0; attempt < 2; attempt++) {
         const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
           method: 'POST',
           headers: {
@@ -73,7 +72,7 @@ Règles :
               parts: [{ text: systemPrompt }]
             },
             contents: messages,
-            generationConfig: { maxOutputTokens: 512 }
+            generationConfig: { maxOutputTokens: 320 }
           })
         });
 
@@ -102,8 +101,8 @@ Règles :
         };
 
         const temporary = [429, 500, 502, 503, 504].includes(response.status);
-        if (!temporary || attempt === 1) break;
-        await new Promise(resolve => setTimeout(resolve, 700 * (attempt + 1)));
+        if (!temporary) break;
+        // Bascule immédiatement sur le modèle de secours, sans attendre plusieurs retries.
       }
     }
 
