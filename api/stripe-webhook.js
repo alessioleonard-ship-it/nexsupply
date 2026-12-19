@@ -28,7 +28,7 @@ function escapeHtml(value) {
 
 export default async function handler(req,res) {
   if(req.method!=='POST'){res.setHeader('Allow','POST');return res.status(405).send('Method not allowed');}
-  const secret=process.env.STRIPE_TEST_WEBHOOK_SECRET;
+  const secret=process.env.STRIPE_TEST_WEBHOOK_SECRET || process.env.STRIPE_WEBHOOK_SECRET;
   const resend=process.env.RESEND_API_KEY, from=process.env.RESEND_FROM_EMAIL;
   if(!secret || !resend || !from) return res.status(503).send('Test webhook/email configuration missing');
   const raw=await readRawBody(req);
