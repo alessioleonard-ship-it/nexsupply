@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="NEXSUPPLY : découvre une expérience shopping nouvelle génération, un catalogue organisé et un assistant IA pour t’accompagner.">
-<meta property="og:title" content="NEXSUPPLY — Smart Shopping Experience">
-<meta property="og:description" content="Explore les catégories, retrouve tes favoris et échange avec l’assistant IA NexSupply.">
+<meta name="description" content="NEXSUPPLY : vêtements, chaussures et accessoires réunis dans un catalogue simple à parcourir.">
+<meta property="og:title" content="NEXSUPPLY — Vêtements & accessoires">
+<meta property="og:description" content="Découvre le catalogue NexSupply, retrouve tes favoris et consulte les liens fournisseurs.">
 <meta name="color-scheme" content="light">
 <title>NEXSUPPLY — Smart Shopping Experience</title>
 <style>
@@ -451,6 +451,72 @@ h1 span{background:linear-gradient(105deg,#7765ec 8%,#28aebe 92%);-webkit-backgr
 @media(max-width:520px){h1{font-size:clamp(43px,12vw,59px);letter-spacing:-2.7px}.hero-actions{gap:8px}.hero-secondary{margin-top:18px}.hero-trust{gap:9px 13px;font-size:10px}.ai-hero-panel{padding:20px;min-height:0}.ai-orbit{height:128px;width:128px}.ai-intro{padding:28px 20px 55px}.ai-feature{min-height:138px;padding:15px}.ai-feature-grid{gap:10px}}
 @media(prefers-reduced-motion:reduce){.ai-orbit:before,.ai-orbit:after{animation:none}.ai-feature:hover{transform:none}}
 
+
+/* Direction artistique éditoriale : boutique indépendante, sans esthétique IA */
+:root{--dressing-ink:#26221e;--dressing-muted:#746b62;--dressing-gold:#8a6546}
+body{background:#f7f4ef!important;color:#26221e!important}
+body:before,body:after{display:none!important}
+header{background:rgba(250,248,244,.96)!important;border-bottom:1px solid #e8e0d6!important;box-shadow:none!important;backdrop-filter:blur(10px)}
+.logo span{background:none!important;color:#8a6546!important;-webkit-text-fill-color:#8a6546}
+nav a{color:#5d554c!important}
+nav a:hover{color:#8a6546!important}
+.hero{max-width:1160px;min-height:570px;padding-top:76px;padding-bottom:72px;grid-template-columns:1.05fr .95fr;gap:64px}
+.hero:before{display:none}
+.tag{border:0;background:#eee7dd;color:#7a5a3d;box-shadow:none;border-radius:3px;letter-spacing:1.4px;padding:8px 11px}
+.tag:before{display:none}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(52px,6.6vw,82px);font-weight:500;letter-spacing:-2.8px;line-height:.99;color:#29231d}
+h1 span{background:none!important;color:#98724f!important;-webkit-text-fill-color:#98724f}
+.hero p{font-size:16px;max-width:470px;color:#746b62;line-height:1.85}
+.btn{background:#302820!important;border:1px solid #302820!important;color:#fff!important;border-radius:3px!important;box-shadow:none!important;padding:14px 21px}
+.btn:hover{background:#8a6546!important;transform:translateY(-1px)}
+.hero-secondary{display:inline-block;margin:18px 0 0 16px;color:#6b5b4b;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:30px;color:#81766b;font-size:11px}
+.hero-trust span:before{content:"— ";color:#a17b55}
+.hero-panel{background:#e8dfd3!important;border:0!important;border-radius:2px!important;padding:12px!important;box-shadow:none!important;animation:none!important}
+.hero-panel:before{display:none!important}
+.ai-orbit,.panel-top,.hero-number,.panel-caption,.mini-line,.panel-points{display:none!important}
+.editorial-photo{position:relative;overflow:hidden;height:390px;background:#d8cabc}
+.editorial-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82)}
+.editorial-label{position:absolute;left:17px;bottom:17px;background:#f8f4ed;color:#514334;padding:9px 12px;font-size:10px;letter-spacing:1.3px}
+.editorial-bottom{display:flex;justify-content:space-between;align-items:center;padding:17px 7px 8px;color:#55483b}
+.editorial-bottom .panel-top{display:block!important;font-size:9px;letter-spacing:1.5px;color:#8a765f}
+.editorial-title{font-family:Georgia,'Times New Roman',serif;font-size:23px;margin-top:4px}
+.editorial-arrow{font-size:25px;color:#8a6546}
+.ai-intro{max-width:1160px!important;padding:42px 24px 75px!important;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.ai-eyebrow{color:#98724f!important;font-size:10px!important;letter-spacing:1.5px}
+.ai-intro h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-1px;color:#29231d}
+.ai-intro h2 span{color:#98724f}
+.ai-intro p{color:#746b62;line-height:1.85;font-size:14px}
+.ai-text-link{color:#6b4d34!important}
+.ai-feature-grid{gap:10px!important}
+.ai-feature{background:#fffaf4!important;border:1px solid #e8dfd4!important;border-radius:3px!important;box-shadow:none!important;padding:19px!important}
+.ai-feature>span{color:#98724f!important}
+.ai-feature strong{color:#302820!important}
+.ai-feature small{color:#786e64!important}
+section#catalogue{background:rgba(255,253,249,.72);border:1px solid #e9e1d7;padding:44px 34px!important}
+section#catalogue:before{display:none!important}
+.section-head h2,.info-inner h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.7px;color:#29231d}
+.catalog-tools input,.catalog-tools select,.catalog-clear{border-radius:3px!important;box-shadow:none!important}
+.filters button{border-radius:3px!important;box-shadow:none!important}
+.filters button.active{background:#302820!important;border-color:#302820!important;color:white!important}
+.category-heading h3{font-family:Georgia,'Times New Roman',serif;font-weight:500}
+.card{border-radius:3px!important;box-shadow:0 2px 10px rgba(55,43,30,.045)!important;border-color:#e8e0d6!important}
+.card:hover{transform:translateY(-3px)!important;box-shadow:0 10px 22px rgba(55,43,30,.09)!important;border-color:#cdbba6!important}
+.card:before{display:none!important}
+.thumb{min-height:205px;background:#eee8df!important}
+.card button,.category-buy{background:#302820!important;border:1px solid #302820!important;border-radius:3px!important;box-shadow:none!important}
+.card button:hover,.category-buy:hover{background:#8a6546!important;box-shadow:none!important}
+.product-actions button:first-child{background:#fff!important;color:#55483b!important;border-color:#e4d9cc!important}
+.info-wrap{background:#eee8df!important;border-color:#e4d9cc!important}
+.step{border-radius:3px!important;box-shadow:none!important;background:#faf7f1!important;border-color:#e5dbce!important}
+.step:after{display:none!important}
+.step:hover{transform:translateY(-2px)!important;box-shadow:0 8px 18px rgba(55,43,30,.07)!important}
+.step b{background:#e9dfd2!important;color:#795a3c!important;box-shadow:none!important}
+footer{background:#f7f4ef!important;border-color:#e8e0d6!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding-top:52px}.editorial-photo{height:310px}.ai-intro{grid-template-columns:1fr;gap:25px}}
+@media(max-width:520px){h1{font-size:52px;letter-spacing:-2px}.hero{padding:42px 20px 48px}.hero-trust{gap:8px 13px}.hero-secondary{margin-left:10px}.editorial-photo{height:260px}.ai-intro{padding:28px 20px 50px!important}.ai-feature-grid{grid-template-columns:1fr 1fr!important}section#catalogue{padding:30px 16px!important}}
+@media(prefers-reduced-motion:reduce){.hero-copy,.hero-panel{animation:none!important}}
+
 </style>
 
 <style>
@@ -488,8 +554,8 @@ h1 span{background:linear-gradient(105deg,#7765ec 8%,#28aebe 92%);-webkit-backgr
 <header><div class="logo">NEX<span>SUPPLY</span></div><nav><a href="#catalogue">Catalogue</a><a href="#fonctionnement">À propos</a><a class="discord-nav" href="https://discord.gg/G9uT4vECC" target="_blank" rel="noopener noreferrer">Discord ↗</a><button type="button" id="my-space-button">♡ Panier & favoris <span id="my-space-count">0</span></button><div class="auth-actions" id="auth-actions"><button type="button" id="clerk-sign-in">Se connecter</button><button type="button" id="clerk-sign-up">Créer un compte</button><div id="clerk-user-button" hidden></div></div></nav></header>
 <div id="my-space-panel" aria-hidden="true"><div class="my-space-card" role="dialog" aria-modal="true" aria-labelledby="my-space-title"><div class="my-space-head"><h2 id="my-space-title">Mon espace</h2><button type="button" id="my-space-close" aria-label="Fermer">×</button></div><div class="my-space-tabs"><button type="button" class="active" data-space-tab="cart">🛒 Mon panier</button><button type="button" data-space-tab="favorites">♡ Mes favoris</button></div><div id="my-space-list" class="my-space-list"></div><div id="cart-summary" class="cart-summary" hidden><div><span id="cart-count-label">Articles</span><strong id="cart-subtotal">0,00 €</strong></div><div><span id="cart-discount-label">Réduction</span><strong id="cart-discount">0,00 €</strong></div><div class="cart-total"><span>Total à payer</span><strong id="cart-total">0,00 €</strong></div><p id="cart-discount-hint">Ajoute plusieurs catégories pour débloquer une remise.</p><button type="button" id="cart-checkout">Commander le panier</button></div></div></div>
 <main>
-<div class="hero"><div class="hero-copy"><span class="tag">✦ SHOPPING INTELLIGENT · EXPÉRIENCE IA</span><h1>Le shopping évolue.<br><span>Découvre NexSupply.</span></h1><p>Une nouvelle façon d'explorer les tendances. Retrouve tes catégories, compare les informations disponibles et échange avec l'assistant IA NexSupply pour t'orienter dans le catalogue.</p><div class="hero-actions"><a class="btn" href="#catalogue">Explorer le catalogue <span aria-hidden="true">→</span></a><a class="hero-secondary" href="#assistant-ia">Découvrir l'assistant IA <span aria-hidden="true">↗</span></a></div><div class="hero-trust"><span>✦ Interface nouvelle génération</span><span>⌕ Recherche simplifiée</span><span>✧ Assistant IA intégré</span></div></div><aside class="hero-panel ai-hero-panel"><div class="ai-orbit"><div class="ai-orbit-core">N</div><span class="orbit-dot orbit-dot-one"></span><span class="orbit-dot orbit-dot-two"></span><span class="orbit-dot orbit-dot-three"></span></div><div class="panel-top"><span>NEXSUPPLY / INTELLIGENCE</span><span class="live-dot">● ACTIF</span></div><div class="hero-number">AI<span class="hero-number-caption"> · YOUR SMARTER CATALOGUE</span></div><p class="panel-caption">Un catalogue plus clair, accompagné par une expérience assistée par IA.</p><div class="mini-line"></div><div class="panel-points"><div class="panel-point"><span class="point-icon">✦</span> Assistant conversationnel intégré</div><div class="panel-point"><span class="point-icon">⌕</span> Recherche et découverte simplifiées</div><div class="panel-point"><span class="point-icon">♡</span> Favoris et panier personnalisés</div></div></aside></div>
-<section class="ai-intro" id="assistant-ia"><div class="ai-intro-copy"><span class="ai-eyebrow">✦ BUILT FOR A SMARTER EXPERIENCE</span><h2>Plus qu'un catalogue.<br><span>Ton nouvel espace shopping.</span></h2><p>NexSupply associe une interface moderne à des outils intelligents pour rendre la découverte plus simple. L'assistant IA est là pour répondre à tes questions sur le fonctionnement du site, les catégories et les réductions.</p><a href="#catalogue" class="ai-text-link">Explorer les catégories <span>→</span></a></div><div class="ai-feature-grid"><article class="ai-feature"><span>✧</span><strong>Assistant IA</strong><small>Une aide conversationnelle directement sur le site.</small></article><article class="ai-feature"><span>⌕</span><strong>Découverte rapide</strong><small>Retrouve plus facilement les catégories du catalogue.</small></article><article class="ai-feature"><span>♡</span><strong>Ton espace</strong><small>Garde tes favoris et organise ton panier.</small></article><article class="ai-feature"><span>✦</span><strong>Design nouvelle génération</strong><small>Une expérience claire, fluide et pensée mobile.</small></article></div></section>
+<div class="hero"><div class="hero-copy"><span class="tag">LA SÉLECTION NEXSUPPLY</span><h1>Le style, <br><span>sans détour.</span></h1><p>Vêtements, chaussures et accessoires : retrouve tes catégories préférées au même endroit. Parcours le catalogue tranquillement et choisis ce qui te plaît.</p><div class="hero-actions"><a class="btn" href="#catalogue">Voir le catalogue <span aria-hidden="true">→</span></a><a class="hero-secondary" href="#fonctionnement">Comment ça marche ?</a></div><div class="hero-trust"><span>Une sélection par catégorie</span><span>Panier et favoris</span><span>Liens fournisseurs regroupés</span></div></div><aside class="hero-panel ai-hero-panel"><div class="editorial-photo"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Sélection de vêtements et de tenues" loading="eager"><span class="editorial-label">NOUVELLE SÉLECTION</span></div><div class="editorial-bottom"><div><span class="panel-top">NEXSUPPLY · LE CATALOGUE</span><div class="editorial-title">Trouve ton prochain essentiel.</div></div><span class="editorial-arrow">↗</span></div></aside></div>
+<section class="ai-intro" id="assistant-ia"><div class="ai-intro-copy"><span class="ai-eyebrow">À PROPOS DE NEXSUPPLY</span><h2>Tout au même endroit.<br><span>Simplement.</span></h2><p>Un catalogue organisé pour retrouver rapidement les vêtements, chaussures et accessoires qui t’intéressent. Ajoute tes catégories en favoris ou dans ton panier pour garder une trace de ta sélection.</p><a href="#catalogue" class="ai-text-link">Parcourir le catalogue <span>→</span></a></div><div class="ai-feature-grid"><article class="ai-feature"><span>01</span><strong>Explore</strong><small>Parcours les catégories et les sélections.</small></article><article class="ai-feature"><span>02</span><strong>Retrouve</strong><small>Garde tes articles préférés à portée de main.</small></article><article class="ai-feature"><span>03</span><strong>Compare</strong><small>Consulte les informations chez les fournisseurs.</small></article><article class="ai-feature"><span>04</span><strong>Demande de l’aide</strong><small>Pose tes questions à l’assistant du site si besoin.</small></article></div></section>
 <section id="catalogue"><div class="section-head"><div><h2>Explorer le catalogue</h2><div class="muted">17 liens · 7 catégories · fiches fournisseurs externes</div></div><div class="result-count" id="result-count">16 résultats</div></div>
 <div class="catalog-tools"><div class="search-wrap"><input id="catalog-search" type="search" placeholder="Rechercher une catégorie ou un fournisseur…" aria-label="Rechercher dans le catalogue"></div><button type="button" id="clear-catalog-search" class="catalog-clear" hidden>Effacer</button><label class="catalog-sort-label" for="catalog-sort">Trier :</label><select id="catalog-sort" aria-label="Trier les catégories"><option value="default">Par défaut</option><option value="az">A à Z</option><option value="za">Z à A</option></select></div>
 <div class="filters"><button class="active" data-filter="Tous">Tout</button><button data-filter="Pulls">Pulls</button><button data-filter="Doudounes">Doudounes</button><button data-filter="T-shirts">T-shirts</button><button data-filter="Bracelets">Bracelets</button><button data-filter="Portefeuilles">Portefeuilles</button><button data-filter="Chaussures">Chaussures</button><button data-filter="Bonnet et casquette">Bonnet et casquette</button><button data-filter="Running">Running</button><button data-filter="Mystery Box">Mystery Box</button></div>
