@@ -542,6 +542,12 @@ footer{background:#f7f4ef!important;border-color:#e8e0d6!important}
 .ns-chat-msg.bot{align-self:flex-start;background:#202c40;border:1px solid #34425b;border-bottom-left-radius:5px}
 .ns-chat-msg.user{align-self:flex-end;background:#6257d9;color:#fff;border-bottom-right-radius:5px}
 .ns-chat-msg.error{color:#ffc4c4}
+.ns-chat-msg.typing{display:flex;align-items:center;gap:5px;min-width:62px;color:#c5cde0}
+.ns-chat-msg.typing i{width:6px;height:6px;border-radius:50%;background:#a99fff;animation:nsTyping .9s infinite ease-in-out}
+.ns-chat-msg.typing i:nth-child(2){animation-delay:.15s}.ns-chat-msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes nsTyping{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+#ns-chat-send{min-width:82px;transition:opacity .15s,transform .15s}
+#ns-chat-send:not(:disabled):active{transform:scale(.97)}
 .ns-chat-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #2c3850;background:#111a2a}
 #ns-chat-input{flex:1;min-width:0;border:1px solid #39465f;border-radius:12px;background:#0b1220;color:#fff;padding:11px 12px;font:inherit;font-size:13px;outline:none}
 #ns-chat-input:focus{border-color:#8b7cff}
@@ -823,13 +829,18 @@ document.getElementById('cart-checkout').addEventListener('click',()=>{let selec
  form.addEventListener('submit',async e=>{
   e.preventDefault();const question=input.value.trim();if(!question||send.disabled)return;
   add(question,'user');history.push({role:'user',content:question});if(history.length>12)history.splice(0,2);input.value='';send.disabled=true;send.textContent='…';
-  const pending=add('Je réfléchis…','bot');
+  const pending=add('','bot');pending.classList.add('typing');pending.setAttribute('aria-label','L’assistant rédige une réponse');
+  pending.innerHTML='<i></i><i></i><i></i>';
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);
   try{
-   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
-   const data=await response.json();if(!response.ok)throw new Error(data.error||'Le service est momentanément indisponible.');
-   pending.textContent=data.reply;history.push({role:'assistant',content:data.reply});
-  }catch(err){pending.textContent=err.message||'Impossible de répondre pour le moment. Réessaie dans un instant.';pending.classList.add('error');}
-  finally{send.disabled=false;send.textContent='Envoyer';messages.scrollTop=messages.scrollHeight;input.focus();}
+   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history}),signal:controller.signal});
+   const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{};}catch{}
+   if(!response.ok)throw new Error(data.error||'Le service répond difficilement. Réessaie dans un instant.');
+   if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('Je n’ai pas reçu de réponse. Réessaie.');
+   pending.classList.remove('typing');pending.removeAttribute('aria-label');pending.textContent=data.reply;history.push({role:'assistant',content:data.reply});
+  }catch(err){
+   pending.classList.remove('typing');pending.innerHTML='';pending.textContent=err.name==='AbortError'?'La réponse prend trop de temps. Vérifie ta connexion puis réessaie.':(err.message||'Impossible de répondre pour le moment. Réessaie dans un instant.');pending.classList.add('error');
+  }finally{clearTimeout(timeout);send.disabled=false;send.textContent='Envoyer';messages.scrollTop=messages.scrollHeight;input.focus();}
  });
 })();
 </script>
