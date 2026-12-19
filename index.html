@@ -546,20 +546,12 @@ footer{background:#f7f4ef!important;border-color:#e8e0d6!important}
 @media(prefers-reduced-motion:reduce){#ns-chat-panel.open{animation:none}#ns-chat-launch{transition:none}}
 </style>
 <style>
-/* Logos typographiques par marque dans les miniatures du catalogue */
+/* Logos graphiques des marques dans les miniatures */
 .brand-logo-wall{background:#f5f1ea!important;color:#29251f!important;text-shadow:none!important;display:flex!important;flex-direction:column;gap:12px;padding:20px!important}
-.brand-logo-wall .brand-mark{display:block;color:#29251f;line-height:1.05;text-align:center;max-width:100%;font-weight:700}
-.brand-mark-ralph-lauren{font-family:Georgia,'Times New Roman',serif;font-size:clamp(20px,3vw,30px);letter-spacing:1.8px}
-.brand-mark-burberry{font-family:Arial,sans-serif;font-size:clamp(24px,3.3vw,34px);font-weight:500!important;letter-spacing:2px}
-.brand-mark-chrome-hearts{font-family:Georgia,'Times New Roman',serif;font-size:clamp(21px,3vw,29px);letter-spacing:1px}
-.brand-mark-louis-vuitton{font-family:Georgia,'Times New Roman',serif;font-size:clamp(20px,3vw,28px);letter-spacing:2px}
-.brand-mark-goyard{font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,3vw,31px);letter-spacing:4px;font-weight:500!important}
-.brand-mark-nike{font-family:Arial,sans-serif;font-size:clamp(34px,5vw,48px);font-weight:900!important;font-style:italic;letter-spacing:-3px}
-.brand-mark-dior{font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,5vw,45px);font-weight:500!important;letter-spacing:4px}
-.brand-mark-new-balance{font-family:Arial,sans-serif;font-size:clamp(18px,2.7vw,25px);font-weight:900!important;letter-spacing:-1px}
-.brand-mark-gucci{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4vw,38px);font-weight:500!important;letter-spacing:3px}
-.brand-mark-moncler{font-family:Arial,sans-serif;font-size:clamp(23px,3vw,30px);font-weight:800!important;letter-spacing:2px}
-@media(max-width:520px){.brand-logo-wall{gap:9px;padding:12px!important}}
+.brand-logo-wall .brand-mark{display:flex;align-items:center;justify-content:center;width:100%;min-height:38px;flex:1}
+.brand-logo-wall .brand-mark img{display:block;max-width:min(82%,260px);max-height:58px;width:auto;height:auto;object-fit:contain}
+.brand-logo-wall .brand-mark-chrome-hearts{font-family:Georgia,'Times New Roman',serif;font-size:clamp(21px,3vw,29px);letter-spacing:1px;font-weight:700}
+@media(max-width:520px){.brand-logo-wall{gap:9px;padding:12px!important}.brand-logo-wall .brand-mark img{max-width:86%;max-height:43px}}
 </style>
 </head>
 <body>
@@ -612,7 +604,7 @@ document.querySelectorAll('.category-group').forEach(group=>{
  const card=document.createElement('article');
  card.className='card category-product';card.dataset.cat=category;card.dataset.search=brand+' '+descriptionText;
  const thumb=document.createElement('div');thumb.className='thumb';
- if(category==='Mystery Box'){const logo=document.createElement('img');logo.src='/assets/mystery-box.svg';logo.alt='Boîte Mystery Box avec points d’interrogation';logo.className='mystery-box-logo';thumb.appendChild(logo);}else{const logo=document.createElement('div');logo.className='brand-logo brand-logo-wall '+brandClass;logo.setAttribute('aria-label','Marques de la catégorie : '+brand);const logoNames={'Pulls':['RALPH LAUREN'],'Doudounes':['BURBERRY','RALPH LAUREN'],'T-shirts':['RALPH LAUREN'],'Bracelets':['CHROME HEARTS'],'Portefeuilles':['LOUIS VUITTON','GOYARD'],'Chaussures':['NIKE','DIOR','NEW BALANCE'],'Bonnet et casquette':['LOUIS VUITTON','GUCCI','MONCLER'],'Running':['NIKE']};(logoNames[category]||[brand]).forEach((name,index)=>{const mark=document.createElement('span');mark.className='brand-mark brand-mark-'+name.toLowerCase().replace(/[^a-z]+/g,'-');mark.textContent=name;logo.appendChild(mark);});thumb.appendChild(logo);}
+ if(category==='Mystery Box'){const logo=document.createElement('img');logo.src='/assets/mystery-box.svg';logo.alt='Boîte Mystery Box avec points d’interrogation';logo.className='mystery-box-logo';thumb.appendChild(logo);}else{const logo=document.createElement('div');logo.className='brand-logo brand-logo-wall '+brandClass;logo.setAttribute('aria-label','Marques de la catégorie : '+brand);const logoNames={'Pulls':['RALPH LAUREN'],'Doudounes':['BURBERRY','RALPH LAUREN'],'T-shirts':['RALPH LAUREN'],'Bracelets':['CHROME HEARTS'],'Portefeuilles':['LOUIS VUITTON','GOYARD'],'Chaussures':['NIKE','DIOR','NEW BALANCE'],'Bonnet et casquette':['LOUIS VUITTON','GUCCI','MONCLER'],'Running':['NIKE']};const officialLogos={'RALPH LAUREN':'https://commons.wikimedia.org/wiki/Special:FilePath/Ralph_Lauren_logo.svg','BURBERRY':'https://commons.wikimedia.org/wiki/Special:FilePath/Burberry_Logo.svg','LOUIS VUITTON':'https://commons.wikimedia.org/wiki/Special:FilePath/Louis_Vuitton_logo_and_wordmark.svg','GOYARD':'https://commons.wikimedia.org/wiki/Special:FilePath/Goyard_wordmark.svg','NIKE':'https://commons.wikimedia.org/wiki/Special:FilePath/Logo_NIKE.svg','DIOR':'https://commons.wikimedia.org/wiki/Special:FilePath/Dior_Logo.svg','NEW BALANCE':'https://commons.wikimedia.org/wiki/Special:FilePath/New_Balance_logo.svg','GUCCI':'https://commons.wikimedia.org/wiki/Special:FilePath/Gucci_Logo.svg','MONCLER':'https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Moncler_Group.svg'};(logoNames[category]||[brand]).forEach((name)=>{const mark=document.createElement('span');mark.className='brand-mark brand-mark-'+name.toLowerCase().replace(/[^a-z]+/g,'-');if(officialLogos[name]){const image=document.createElement('img');image.src=officialLogos[name];image.alt='Logo '+name;image.loading='lazy';mark.appendChild(image);}else{mark.textContent=name;}logo.appendChild(mark);});thumb.appendChild(logo);}
  const body=document.createElement('div');body.className='cardbody';
  const label=document.createElement('span');label.className='category';label.textContent=category.toUpperCase();
  const title=document.createElement('h3');title.textContent=category;
